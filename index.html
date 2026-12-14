@@ -1,3 +1,4 @@
+```html
 <!DOCTYPE html>
 <html lang="en" class="scroll-smooth">
 <head>
@@ -14,7 +15,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,400;1,500&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
 
-  <!-- Tailwind CSS CDN -->
+  <!-- Tailwind CSS via CDN -->
   <script src="https://cdn.tailwindcss.com"></script>
   <script>
     tailwind.config = {
@@ -27,7 +28,7 @@
             sand: '#F3ECE2',
             kabira: {
               DEFAULT: '#F4AF00',
-              warm: '#D49B2A',
+              warm: '#C99018',
               soft: '#F9C94E',
             },
             muted: '#665E57',
@@ -37,7 +38,7 @@
             sans: ['"Plus Jakarta Sans"', 'system-ui', 'sans-serif'],
           },
           boxShadow: {
-            soft: '0 10px 35px -10px rgba(14, 14, 14, 0.10)',
+            soft: '0 10px 35px -12px rgba(14, 14, 14, 0.09)',
             gold: '0 8px 24px -6px rgba(244, 175, 0, 0.42)',
           }
         }
@@ -52,19 +53,19 @@
       background-color: #FAF7F2;
       color: #0E0E0E;
       font-family: 'Plus Jakarta Sans', system-ui, sans-serif;
-      -webkit-tap-highlight-color: rgba(244, 175, 0, 0.2);
+      -webkit-tap-highlight-color: rgba(244, 175, 0, 0.18);
     }
 
     h1, h2, h3, .font-serif {
       font-family: 'Playfair Display', Georgia, serif;
     }
 
-    /* Prevent iOS Safari auto-zoom on form inputs */
+    /* Prevent iOS Safari zoom on input focus */
     input, select, textarea {
       font-size: 16px !important;
     }
 
-    /* Hide scrollbar for horizontal swipe rails & filter tabs */
+    /* Hide scrollbars on swipeable rails */
     .no-scrollbar::-webkit-scrollbar {
       display: none;
     }
@@ -76,45 +77,29 @@
 
     /* Graceful image fallback gradient */
     .img-fallback {
-      background: linear-gradient(135deg, #0E0E0E 0%, #26211C 60%, #9E7312 100%);
+      background: linear-gradient(135deg, #0E0E0E 0%, #26211C 62%, #8A6510 100%);
     }
 
-    /* Active pill & chip states */
+    /* Active filter pill */
     .filter-pill.active {
-      background-color: #F4AF00;
-      color: #0E0E0E;
-      border-color: #F4AF00;
-      font-weight: 700;
-      box-shadow: 0 6px 16px -4px rgba(244, 175, 0, 0.4);
-    }
-
-    .branch-card.active {
-      border-color: #F4AF00;
-      background-color: rgba(244, 175, 0, 0.09);
-      box-shadow: 0 0 0 2px rgba(244, 175, 0, 0.35);
-    }
-
-    .date-chip.active, .slot-chip.active {
       background-color: #0E0E0E;
       color: #F4AF00;
       border-color: #0E0E0E;
       font-weight: 700;
     }
 
-    /* Smooth FAQ accordion */
-    .faq-body {
-      display: grid;
-      grid-template-rows: 0fr;
-      transition: grid-template-rows 0.28s ease;
+    /* Active branch, date, and time slot chips */
+    .branch-opt.active {
+      border-color: #F4AF00;
+      background-color: rgba(244, 175, 0, 0.10);
+      box-shadow: 0 0 0 2px rgba(244, 175, 0, 0.30);
     }
-    .faq-item.open .faq-body {
-      grid-template-rows: 1fr;
-    }
-    .faq-inner {
-      overflow: hidden;
-    }
-    .faq-item.open .faq-chevron {
-      transform: rotate(180deg);
+
+    .date-opt.active, .slot-opt.active {
+      background-color: #0E0E0E;
+      color: #F4AF00;
+      border-color: #0E0E0E;
+      font-weight: 700;
     }
 
     /* Safe-area bottom padding for sticky mobile bar */
@@ -127,30 +112,28 @@
       to { opacity: 1; transform: translateY(0); }
     }
     .animate-fade-up {
-      animation: fadeUp 0.3s ease forwards;
+      animation: fadeUp 0.25s ease forwards;
     }
   </style>
 </head>
-<body class="bg-ivory text-obsidian antialiased selection:bg-kabira/30">
+<body class="bg-ivory text-obsidian antialiased selection:bg-kabira/25">
 
   <!-- =========================================================
-       1. STICKY TOP NAVIGATION BAR (MOBILE-FIRST)
+       1. STREAMLINED STICKY HEADER (5 CLEAN DESKTOP LINKS)
   ========================================================== -->
   <header class="sticky top-0 z-40 bg-obsidian/95 backdrop-blur-md text-ivory border-b border-kabira/20">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
       <div class="flex items-center justify-between h-16 sm:h-20">
-        <!-- Exact Compact Circular Logo + Wordmark -->
+        <!-- Exact Compact Kabira's Circular Logo + Wordmark -->
         <a href="#top" class="flex items-center gap-3 group focus:outline-none min-h-[48px]">
-          <svg viewBox="0 0 100 100" class="w-11 h-11 sm:w-12 sm:h-12 shrink-0 transition-transform duration-300 group-hover:scale-105" aria-label="Kabira's Logo">
+          <svg viewBox="0 0 100 100" class="w-11 h-11 sm:w-12 sm:h-12 shrink-0 transition-transform duration-300 group-hover:scale-105" aria-label="Kabira's Salon Logo">
             <circle cx="50" cy="50" r="48" fill="#0A0A0A" />
             <circle cx="50" cy="50" r="43.5" fill="none" stroke="#F4AF00" stroke-width="2.4" />
             <g stroke="#F4AF00" stroke-width="2.4" fill="none" stroke-linecap="butt" stroke-linejoin="miter">
-              <!-- Left 4 parallel vertical bars -->
               <line x1="30" y1="26" x2="30" y2="74" />
               <line x1="35" y1="26" x2="35" y2="74" />
               <line x1="40" y1="26" x2="40" y2="74" />
               <line x1="45" y1="26" x2="45" y2="74" />
-              <!-- Right 4 parallel chevron arms -->
               <polyline points="58,26 48,50 58,74" />
               <polyline points="63,26 53,50 63,74" />
               <polyline points="68,26 58,50 68,74" />
@@ -159,24 +142,26 @@
           </svg>
           <div class="flex flex-col">
             <span class="font-sans font-extrabold text-lg sm:text-xl tracking-[0.16em] text-white leading-none">KABIRA'S</span>
-            <span class="text-[10px] tracking-wider text-kabira font-medium mt-1 hidden xs:block sm:block">BHOPAL &bull; UNISEX SALON</span>
+            <span class="text-[10px] tracking-widest text-kabira font-medium mt-1">BHOPAL &bull; LUXURY SALON</span>
           </div>
         </a>
 
-        <!-- Desktop Navigation -->
-        <nav class="hidden lg:flex items-center gap-7 text-sm font-medium text-ivory/85">
+        <!-- Streamlined 5-Item Desktop Navigation -->
+        <nav class="hidden lg:flex items-center gap-8 text-sm font-medium text-ivory/85">
           <a href="#services" class="hover:text-kabira transition-colors py-2">Services</a>
-          <a href="#packages" class="hover:text-kabira transition-colors py-2">Packages</a>
           <a href="#bridal" class="hover:text-kabira transition-colors py-2">Bridal</a>
-          <a href="#gallery" class="hover:text-kabira transition-colors py-2">Lookbook</a>
-          <a href="#stylists" class="hover:text-kabira transition-colors py-2">Specialists</a>
-          <a href="#locations" class="hover:text-kabira transition-colors py-2">Branches</a>
-          <a href="#booking" class="px-6 py-2.5 rounded-full bg-kabira text-obsidian font-bold text-sm hover:bg-kabira-soft transition-colors shadow-gold">
+          <a href="#lookbook" class="hover:text-kabira transition-colors py-2">Lookbook</a>
+          <a href="#branches" class="hover:text-kabira transition-colors py-2">Branches</a>
+          <button
+            type="button"
+            onclick="openQuickBook()"
+            class="px-6 py-2.5 rounded-full bg-kabira text-obsidian font-bold text-sm hover:bg-kabira-soft active:scale-95 transition-all shadow-gold cursor-pointer"
+          >
             Book Appointment
-          </a>
+          </button>
         </nav>
 
-        <!-- Mobile Menu Toggle (Large 48x48px Touch Target) -->
+        <!-- Mobile Menu Button (48x48px Touch Target) -->
         <button id="drawer-open-btn" type="button" aria-label="Open Navigation Menu" class="lg:hidden w-12 h-12 rounded-xl flex items-center justify-center text-ivory hover:bg-white/10 active:scale-95 transition-all">
           <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
             <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16" />
@@ -187,11 +172,11 @@
   </header>
 
   <!-- =========================================================
-       2. NATIVE-STYLE MOBILE SLIDE-OVER DRAWER
+       MOBILE SLIDE-OVER NAVIGATION DRAWER
   ========================================================== -->
   <div id="drawer-backdrop" class="fixed inset-0 z-50 bg-black/70 backdrop-blur-sm hidden opacity-0 transition-opacity duration-300 lg:hidden"></div>
   <aside id="mobile-drawer" class="fixed top-0 right-0 bottom-0 z-50 w-[86%] max-w-[340px] bg-obsidian text-ivory shadow-2xl transform translate-x-full transition-transform duration-300 ease-out flex flex-col lg:hidden">
-    <!-- Drawer Header with Exact Full Circular Logo -->
+    <!-- Drawer Header with Exact Full Logo -->
     <div class="p-5 border-b border-white/10 flex items-center justify-between">
       <div class="flex items-center gap-3">
         <svg viewBox="0 0 200 200" class="w-14 h-14 shrink-0" aria-hidden="true">
@@ -220,21 +205,28 @@
       </button>
     </div>
 
-    <!-- Drawer Navigation Links (min 52px height) -->
-    <nav class="flex-1 overflow-y-auto px-4 py-4 space-y-1">
-      <a href="#services" class="drawer-link flex items-center justify-between min-h-[52px] px-4 rounded-2xl text-base font-medium hover:bg-white/10 active:bg-kabira/20">Services &amp; ₹ Pricing <span class="text-kabira">&rarr;</span></a>
-      <a href="#packages" class="drawer-link flex items-center justify-between min-h-[52px] px-4 rounded-2xl text-base font-medium hover:bg-white/10 active:bg-kabira/20">Bridal &amp; Salon Packages <span class="text-kabira">&rarr;</span></a>
-      <a href="#bridal" class="drawer-link flex items-center justify-between min-h-[52px] px-4 rounded-2xl text-base font-medium hover:bg-white/10 active:bg-kabira/20">Bridal Spotlight <span class="text-kabira">&rarr;</span></a>
-      <a href="#gallery" class="drawer-link flex items-center justify-between min-h-[52px] px-4 rounded-2xl text-base font-medium hover:bg-white/10 active:bg-kabira/20">Lookbook Gallery <span class="text-kabira">&rarr;</span></a>
-      <a href="#stylists" class="drawer-link flex items-center justify-between min-h-[52px] px-4 rounded-2xl text-base font-medium hover:bg-white/10 active:bg-kabira/20">Meet Our Specialists <span class="text-kabira">&rarr;</span></a>
-      <a href="#reviews" class="drawer-link flex items-center justify-between min-h-[52px] px-4 rounded-2xl text-base font-medium hover:bg-white/10 active:bg-kabira/20">Client Reviews (4.8★) <span class="text-kabira">&rarr;</span></a>
-      <a href="#faq" class="drawer-link flex items-center justify-between min-h-[52px] px-4 rounded-2xl text-base font-medium hover:bg-white/10 active:bg-kabira/20">FAQ <span class="text-kabira">&rarr;</span></a>
-      <a href="#locations" class="drawer-link flex items-center justify-between min-h-[52px] px-4 rounded-2xl text-base font-medium hover:bg-white/10 active:bg-kabira/20">Bhopal Branches <span class="text-kabira">&rarr;</span></a>
+    <!-- Drawer Links (52px+ Touch Targets) -->
+    <nav class="flex-1 overflow-y-auto px-4 py-5 space-y-1.5">
+      <a href="#services" class="drawer-link flex items-center justify-between min-h-[54px] px-4 rounded-2xl text-base font-medium hover:bg-white/10 active:bg-kabira/20">
+        <span>Services &amp; Search</span><span class="text-kabira">&rarr;</span>
+      </a>
+      <a href="#bridal" class="drawer-link flex items-center justify-between min-h-[54px] px-4 rounded-2xl text-base font-medium hover:bg-white/10 active:bg-kabira/20">
+        <span>Bridal &amp; Rituals</span><span class="text-kabira">&rarr;</span>
+      </a>
+      <a href="#lookbook" class="drawer-link flex items-center justify-between min-h-[54px] px-4 rounded-2xl text-base font-medium hover:bg-white/10 active:bg-kabira/20">
+        <span>Lookbook Gallery</span><span class="text-kabira">&rarr;</span>
+      </a>
+      <a href="#reviews" class="drawer-link flex items-center justify-between min-h-[54px] px-4 rounded-2xl text-base font-medium hover:bg-white/10 active:bg-kabira/20">
+        <span>Client Reviews (4.8★)</span><span class="text-kabira">&rarr;</span>
+      </a>
+      <a href="#branches" class="drawer-link flex items-center justify-between min-h-[54px] px-4 rounded-2xl text-base font-medium hover:bg-white/10 active:bg-kabira/20">
+        <span>Bhopal Branches</span><span class="text-kabira">&rarr;</span>
+      </a>
     </nav>
 
-    <!-- Quick Branch Actions inside Drawer -->
+    <!-- Quick Branch Actions -->
     <div class="p-4 border-t border-white/10 bg-charcoal space-y-2.5">
-      <p class="text-[11px] uppercase tracking-widest text-kabira font-semibold">Quick Branch Actions</p>
+      <p class="text-[11px] uppercase tracking-widest text-kabira font-semibold">Direct Salon Access</p>
       <div class="grid grid-cols-2 gap-2">
         <a href="tel:+919109195951" class="flex items-center justify-center gap-1.5 min-h-[48px] rounded-xl bg-white/10 text-xs font-semibold text-white hover:bg-white/20">
           📞 Call Salon
@@ -243,35 +235,33 @@
           📍 Chinar Map
         </a>
       </div>
-      <a href="#booking" class="drawer-link flex items-center justify-center min-h-[52px] w-full rounded-full bg-kabira text-obsidian font-bold text-sm shadow-gold">
-        Book Appointment Now
-      </a>
+      <button type="button" onclick="closeDrawer(); openQuickBook();" class="flex items-center justify-center min-h-[52px] w-full rounded-full bg-kabira text-obsidian font-bold text-sm shadow-gold cursor-pointer">
+        Book Appointment
+      </button>
     </div>
   </aside>
 
   <!-- =========================================================
-       3. HERO SECTION WITH EXACT FULL KABIRA'S EMBLEM
+       2. HERO SECTION (OBSIDIAN LUXURY + EXACT FULL EMBLEM)
   ========================================================== -->
   <section id="top" class="relative bg-obsidian text-ivory overflow-hidden pt-8 pb-14 sm:pt-14 sm:pb-24">
     <!-- Subtle Gold Ambient Glow -->
-    <div class="pointer-events-none absolute -top-24 left-1/2 -translate-x-1/2 w-[520px] h-[520px] rounded-full bg-kabira/10 blur-3xl"></div>
+    <div class="pointer-events-none absolute -top-24 left-1/2 -translate-x-1/2 w-[540px] h-[540px] rounded-full bg-kabira/10 blur-3xl"></div>
 
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
       <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-center">
-        <!-- Hero Copy -->
+        <!-- Hero Content -->
         <div class="lg:col-span-7 text-center lg:text-left space-y-5">
-          <!-- Exact Full Circular Emblem visible prominently on Mobile -->
+          <!-- Exact Full Circular Kabira's SVG Emblem -->
           <div class="flex justify-center lg:justify-start">
             <svg viewBox="0 0 200 200" class="w-32 h-32 sm:w-40 sm:h-40 drop-shadow-[0_12px_30px_rgba(244,175,0,0.22)]" role="img" aria-label="Kabira's Salon Official Logo — Where Passion And Creativity Meets">
               <circle cx="100" cy="100" r="96" fill="#0A0A0A" />
               <circle cx="100" cy="100" r="88" fill="none" stroke="#F4AF00" stroke-width="3.2" />
               <g stroke="#F4AF00" stroke-width="2.6" fill="none" stroke-linecap="butt" stroke-linejoin="miter">
-                <!-- Left 4 parallel vertical bars -->
                 <line x1="74" y1="46" x2="74" y2="104" />
                 <line x1="79.5" y1="46" x2="79.5" y2="104" />
                 <line x1="85" y1="46" x2="85" y2="104" />
                 <line x1="90.5" y1="46" x2="90.5" y2="104" />
-                <!-- Right 4 parallel chevron arms -->
                 <polyline points="107,46 94,75 107,104" />
                 <polyline points="112.5,46 99.5,75 112.5,104" />
                 <polyline points="118,46 105,75 118,104" />
@@ -282,33 +272,37 @@
             </svg>
           </div>
 
-          <!-- Trust Pill -->
+          <!-- Prestige Rating Pill -->
           <div class="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-white/10 border border-kabira/35 text-xs sm:text-sm font-medium text-ivory">
             <span class="text-kabira font-bold">★ 4.8 Rated</span>
             <span class="text-white/30">|</span>
-            <span>425+ Happy Clients in Bhopal</span>
+            <span>425+ Clients in Bhopal</span>
           </div>
 
-          <h1 class="font-serif font-semibold leading-[1.12] tracking-tight text-white" style="font-size: clamp(2rem, 5.5vw, 3.75rem);">
+          <h1 class="font-serif font-semibold leading-[1.12] tracking-tight text-white" style="font-size: clamp(2rem, 5.2vw, 3.65rem);">
             Bhopal's Premier Luxury <span class="italic text-kabira font-normal">Hair, Bridal &amp; Beauty</span> Studio
           </h1>
 
           <p class="text-sm sm:text-base text-ivory/75 max-w-xl mx-auto lg:mx-0 leading-relaxed">
-            Experience precision hair styling, luminous skin rituals, couture HD &amp; Airbrush bridal makeup, and luxury nail artistry across our Chinar Fortune City &amp; Katara Hills studios.
+            Discover our complete service menu and reserve your chair in seconds across our Chinar Fortune City and Katara Hills studios.
           </p>
 
-          <!-- Dual Touch-Friendly CTAs -->
+          <!-- Dual Primary CTAs -->
           <div class="flex flex-col sm:flex-row items-stretch sm:items-center justify-center lg:justify-start gap-3 pt-2">
-            <a href="#booking" class="inline-flex items-center justify-center gap-2 min-h-[52px] px-7 py-3.5 rounded-full bg-kabira text-obsidian font-bold text-sm sm:text-base hover:bg-kabira-soft active:scale-[0.98] transition-all shadow-gold">
-              <span>Book Appointment</span>
-              <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.2" d="M17 8l4 4m0 0l-4 4m4-4H3"/></svg>
+            <a href="#services" class="inline-flex items-center justify-center gap-2 min-h-[52px] px-7 py-3.5 rounded-full bg-kabira text-obsidian font-bold text-sm sm:text-base hover:bg-kabira-soft active:scale-[0.98] transition-all shadow-gold">
+              <span>Find a Service</span>
+              <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.2" d="M21 21l-4.35-4.35M17 11A6 6 0 115 11a6 6 0 0112 0z"/></svg>
             </a>
-            <a href="#services" class="inline-flex items-center justify-center min-h-[52px] px-7 py-3.5 rounded-full border border-white/25 text-white font-semibold text-sm sm:text-base hover:border-kabira hover:text-kabira transition-all">
-              Explore Services
-            </a>
+            <button
+              type="button"
+              onclick="openQuickBook()"
+              class="inline-flex items-center justify-center min-h-[52px] px-7 py-3.5 rounded-full border border-white/25 text-white font-semibold text-sm sm:text-base hover:border-kabira hover:text-kabira active:scale-[0.98] transition-all cursor-pointer"
+            >
+              Book Appointment
+            </button>
           </div>
 
-          <!-- Compact Trust Strip -->
+          <!-- Compact Prestige Strip -->
           <div class="grid grid-cols-3 gap-2 pt-4 border-t border-white/10 text-center lg:text-left">
             <div>
               <p class="text-kabira font-bold text-sm sm:text-base">2 Studios</p>
@@ -319,25 +313,25 @@
               <p class="text-[11px] text-ivory/65">11 AM &ndash; 8:30 PM</p>
             </div>
             <div>
-              <p class="text-kabira font-bold text-sm sm:text-base">Top Brands</p>
+              <p class="text-kabira font-bold text-sm sm:text-base">Global Brands</p>
               <p class="text-[11px] text-ivory/65">MAC, Olaplex &amp; More</p>
             </div>
           </div>
         </div>
 
-        <!-- Hero Visual Card -->
+        <!-- Hero Photography Card -->
         <div class="lg:col-span-5">
           <div class="relative rounded-3xl overflow-hidden border border-kabira/30 shadow-2xl aspect-[4/4] sm:aspect-[4/5] img-fallback">
             <img
               src="https://images.unsplash.com/photo-1560066984-138dadb4c035?auto=format&fit=crop&w=900&q=80"
-              alt="Luxury styling at Kabira's Salon Bhopal"
+              alt="Luxury hair and beauty studio at Kabira's Salon Bhopal"
               class="w-full h-full object-cover object-center"
               onerror="this.style.display='none'"
             />
             <div class="absolute inset-0 bg-gradient-to-t from-obsidian/90 via-obsidian/20 to-transparent"></div>
             <div class="absolute bottom-5 left-5 right-5">
               <p class="text-[11px] uppercase tracking-[0.22em] text-kabira font-semibold">Where Passion And Creativity Meets</p>
-              <p class="font-serif text-lg sm:text-2xl text-white mt-1">Crafted for Bhopal's modern brides &amp; style icons.</p>
+              <p class="font-serif text-lg sm:text-2xl text-white mt-1">Crafted for Bhopal's discerning clientele.</p>
             </div>
           </div>
         </div>
@@ -346,153 +340,82 @@
   </section>
 
   <!-- =========================================================
-       4. INTERACTIVE SERVICES MENU (SWIPEABLE TABS + ₹ PRICING)
+       3. EFFORTLESS SERVICE DISCOVERY (LIVE SEARCH + CATEGORIES)
   ========================================================== -->
   <section id="services" class="py-14 sm:py-20 bg-ivory">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
       <div class="text-center max-w-2xl mx-auto mb-8">
-        <span class="text-xs uppercase tracking-[0.25em] text-kabira-warm font-bold">Transparent Menu</span>
+        <span class="text-xs uppercase tracking-[0.25em] text-kabira-warm font-bold">Complete Service Menu</span>
         <h2 class="font-serif font-semibold text-obsidian mt-2" style="font-size: clamp(1.75rem, 4vw, 2.75rem);">
-          Services &amp; Pricing
+          Explore Our Services
         </h2>
         <p class="text-muted text-sm sm:text-base mt-2">
-          Tap a category to filter. Hit <strong>Book</strong> on any service to pre-fill your slot instantly.
+          Search by treatment or browse by category. Tap <strong>Book</strong> on any service for instant reservation.
         </p>
       </div>
 
-      <!-- Horizontally Swipeable Filter Tabs on Mobile -->
+      <!-- Prominent Live Search Bar -->
+      <div class="max-w-2xl mx-auto mb-6">
+        <div class="relative flex items-center">
+          <svg class="w-5 h-5 text-muted absolute left-4 pointer-events-none" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-4.35-4.35M17 11A6 6 0 115 11a6 6 0 0112 0z" />
+          </svg>
+          <input
+            type="text"
+            id="service-search"
+            autocomplete="off"
+            placeholder="Search any service — Keratin, Bridal, Hydra Facial, Balayage..."
+            class="w-full min-h-[54px] pl-12 pr-12 rounded-2xl bg-white border border-obsidian/15 text-obsidian placeholder:text-muted/65 shadow-soft focus:outline-none focus:border-kabira focus:ring-2 focus:ring-kabira/30 transition-all"
+          />
+          <button
+            type="button"
+            id="search-clear-btn"
+            aria-label="Clear Search"
+            class="hidden absolute right-3 w-9 h-9 rounded-full bg-sand text-obsidian hover:bg-obsidian hover:text-kabira flex items-center justify-center text-lg font-bold transition-colors cursor-pointer"
+          >
+            &times;
+          </button>
+        </div>
+        <div class="flex items-center justify-between mt-2.5 px-1">
+          <p id="service-count" class="text-xs font-medium text-muted">Showing 24 services</p>
+          <p class="text-xs text-muted hidden sm:block">Prices in ₹ INR &bull; Inclusive of consultation</p>
+        </div>
+      </div>
+
+      <!-- Horizontally Swipeable Category Filter Pills -->
       <div class="flex items-center sm:justify-center gap-2.5 overflow-x-auto no-scrollbar pb-3 mb-7 -mx-4 px-4 sm:mx-0 sm:px-0">
-        <button type="button" data-cat="all" class="service-tab filter-pill active shrink-0 min-h-[44px] px-5 rounded-full border border-obsidian/15 bg-white text-obsidian text-xs sm:text-sm font-medium transition-all cursor-pointer">All Services</button>
-        <button type="button" data-cat="hair" class="service-tab filter-pill shrink-0 min-h-[44px] px-5 rounded-full border border-obsidian/15 bg-white text-obsidian text-xs sm:text-sm font-medium transition-all cursor-pointer">Hair Care</button>
-        <button type="button" data-cat="makeup" class="service-tab filter-pill shrink-0 min-h-[44px] px-5 rounded-full border border-obsidian/15 bg-white text-obsidian text-xs sm:text-sm font-medium transition-all cursor-pointer">Makeup &amp; Bridal</button>
-        <button type="button" data-cat="skin" class="service-tab filter-pill shrink-0 min-h-[44px] px-5 rounded-full border border-obsidian/15 bg-white text-obsidian text-xs sm:text-sm font-medium transition-all cursor-pointer">Skin &amp; Facials</button>
-        <button type="button" data-cat="nails" class="service-tab filter-pill shrink-0 min-h-[44px] px-5 rounded-full border border-obsidian/15 bg-white text-obsidian text-xs sm:text-sm font-medium transition-all cursor-pointer">Nails</button>
+        <button type="button" data-cat="all" class="service-tab filter-pill active shrink-0 min-h-[44px] px-5 rounded-full border border-obsidian/15 bg-white text-obsidian text-xs sm:text-sm font-medium transition-all cursor-pointer">All</button>
+        <button type="button" data-cat="Hair Care" class="service-tab filter-pill shrink-0 min-h-[44px] px-5 rounded-full border border-obsidian/15 bg-white text-obsidian text-xs sm:text-sm font-medium transition-all cursor-pointer">Hair Care</button>
+        <button type="button" data-cat="Color & Treatments" class="service-tab filter-pill shrink-0 min-h-[44px] px-5 rounded-full border border-obsidian/15 bg-white text-obsidian text-xs sm:text-sm font-medium transition-all cursor-pointer">Color &amp; Treatments</button>
+        <button type="button" data-cat="Makeup & Bridal" class="service-tab filter-pill shrink-0 min-h-[44px] px-5 rounded-full border border-obsidian/15 bg-white text-obsidian text-xs sm:text-sm font-medium transition-all cursor-pointer">Makeup &amp; Bridal</button>
+        <button type="button" data-cat="Skin & Facials" class="service-tab filter-pill shrink-0 min-h-[44px] px-5 rounded-full border border-obsidian/15 bg-white text-obsidian text-xs sm:text-sm font-medium transition-all cursor-pointer">Skin &amp; Facials</button>
+        <button type="button" data-cat="Nails & Grooming" class="service-tab filter-pill shrink-0 min-h-[44px] px-5 rounded-full border border-obsidian/15 bg-white text-obsidian text-xs sm:text-sm font-medium transition-all cursor-pointer">Nails &amp; Grooming</button>
       </div>
 
       <!-- Dynamic Services Grid -->
-      <div id="services-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4 sm:gap-6">
+      <div id="services-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4 sm:gap-5">
         <!-- Populated by JS -->
       </div>
-    </div>
-  </section>
 
-  <!-- =========================================================
-       5. CURATED PACKAGES (MOBILE SWIPE CAROUSEL -> DESKTOP GRID)
-  ========================================================== -->
-  <section id="packages" class="py-14 sm:py-20 bg-sand/70 border-y border-obsidian/5">
-    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-      <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-3 mb-8">
-        <div>
-          <span class="text-xs uppercase tracking-[0.25em] text-kabira-warm font-bold">Curated Value</span>
-          <h2 class="font-serif font-semibold text-obsidian mt-1.5" style="font-size: clamp(1.75rem, 4vw, 2.75rem);">
-            Bridal &amp; Salon Packages
-          </h2>
-        </div>
-        <p class="text-xs font-semibold text-kabira-warm md:hidden flex items-center gap-1">
-          <span>Swipe to explore</span> <span>&rarr;</span>
-        </p>
-      </div>
-
-      <!-- Horizontal Snap Carousel on Mobile, 4-Col Grid on Desktop -->
-      <div class="flex md:grid md:grid-cols-2 lg:grid-cols-4 gap-4 sm:gap-6 overflow-x-auto md:overflow-visible snap-x snap-mandatory no-scrollbar pb-4 -mx-4 px-4 md:mx-0 md:px-0">
-        <!-- Package 1 -->
-        <article class="snap-start shrink-0 w-[84vw] sm:w-[340px] md:w-auto bg-obsidian text-ivory rounded-3xl p-6 border border-kabira/50 flex flex-col justify-between relative">
-          <span class="absolute top-4 right-4 px-3 py-1 rounded-full bg-kabira text-obsidian text-[10px] font-extrabold uppercase tracking-wider">Save ₹4,500</span>
-          <div>
-            <p class="text-[11px] uppercase tracking-widest text-kabira font-semibold">Most Popular</p>
-            <h3 class="font-serif text-2xl font-semibold mt-1.5">Royal Bridal Package</h3>
-            <div class="flex items-baseline gap-2 mt-2 mb-5">
-              <span class="font-serif text-3xl font-bold text-kabira">₹18,500</span>
-              <span class="text-xs text-ivory/50 line-through">₹23,000</span>
-            </div>
-            <ul class="space-y-2 text-sm text-ivory/85 mb-6">
-              <li class="flex gap-2"><span class="text-kabira">✓</span><span>HD / Airbrush Bridal Makeup</span></li>
-              <li class="flex gap-2"><span class="text-kabira">✓</span><span>Luxury Hair Styling &amp; Floral Set</span></li>
-              <li class="flex gap-2"><span class="text-kabira">✓</span><span>Lehenga &amp; Dupatta Draping</span></li>
-              <li class="flex gap-2"><span class="text-kabira">✓</span><span>Premium Lashes &amp; Touch-up Kit</span></li>
-            </ul>
-          </div>
-          <button type="button" onclick="selectAndBook('Royal Bridal Package (₹18,500)')" class="w-full min-h-[48px] rounded-full bg-kabira text-obsidian font-bold text-sm hover:bg-kabira-soft active:scale-95 transition-all cursor-pointer">
-            Book Package
-          </button>
-        </article>
-
-        <!-- Package 2 -->
-        <article class="snap-start shrink-0 w-[84vw] sm:w-[340px] md:w-auto bg-white text-obsidian rounded-3xl p-6 border border-obsidian/10 flex flex-col justify-between relative shadow-soft">
-          <span class="absolute top-4 right-4 px-3 py-1 rounded-full bg-sand text-kabira-warm text-[10px] font-bold uppercase tracking-wider">Save ₹2,500</span>
-          <div>
-            <p class="text-[11px] uppercase tracking-widest text-kabira-warm font-semibold">3-Session Ritual</p>
-            <h3 class="font-serif text-2xl font-semibold mt-1.5">Pre-Bridal Glow</h3>
-            <div class="flex items-baseline gap-2 mt-2 mb-5">
-              <span class="font-serif text-3xl font-bold text-obsidian">₹11,999</span>
-              <span class="text-xs text-muted line-through">₹14,500</span>
-            </div>
-            <ul class="space-y-2 text-sm text-muted mb-6">
-              <li class="flex gap-2"><span class="text-kabira-warm">✓</span><span>2x Hydra-Radiance Facials</span></li>
-              <li class="flex gap-2"><span class="text-kabira-warm">✓</span><span>Full Body Polishing &amp; De-Tan</span></li>
-              <li class="flex gap-2"><span class="text-kabira-warm">✓</span><span>Kérastase Hair Spa Ritual</span></li>
-              <li class="flex gap-2"><span class="text-kabira-warm">✓</span><span>Luxury Manicure &amp; Pedicure</span></li>
-            </ul>
-          </div>
-          <button type="button" onclick="selectAndBook('Pre-Bridal Glow (₹11,999)')" class="w-full min-h-[48px] rounded-full bg-obsidian text-white font-bold text-sm hover:bg-kabira hover:text-obsidian active:scale-95 transition-all cursor-pointer">
-            Book Package
-          </button>
-        </article>
-
-        <!-- Package 3 -->
-        <article class="snap-start shrink-0 w-[84vw] sm:w-[340px] md:w-auto bg-white text-obsidian rounded-3xl p-6 border border-obsidian/10 flex flex-col justify-between relative shadow-soft">
-          <span class="absolute top-4 right-4 px-3 py-1 rounded-full bg-sand text-kabira-warm text-[10px] font-bold uppercase tracking-wider">Save ₹1,200</span>
-          <div>
-            <p class="text-[11px] uppercase tracking-widest text-kabira-warm font-semibold">Event Ready</p>
-            <h3 class="font-serif text-2xl font-semibold mt-1.5">Party Glam</h3>
-            <div class="flex items-baseline gap-2 mt-2 mb-5">
-              <span class="font-serif text-3xl font-bold text-obsidian">₹4,999</span>
-              <span class="text-xs text-muted line-through">₹6,200</span>
-            </div>
-            <ul class="space-y-2 text-sm text-muted mb-6">
-              <li class="flex gap-2"><span class="text-kabira-warm">✓</span><span>HD Party &amp; Occasion Makeup</span></li>
-              <li class="flex gap-2"><span class="text-kabira-warm">✓</span><span>Soft Waves or Editorial Updo</span></li>
-              <li class="flex gap-2"><span class="text-kabira-warm">✓</span><span>Saree / Outfit Draping</span></li>
-              <li class="flex gap-2"><span class="text-kabira-warm">✓</span><span>Express Gel Polish Refresh</span></li>
-            </ul>
-          </div>
-          <button type="button" onclick="selectAndBook('Party Glam (₹4,999)')" class="w-full min-h-[48px] rounded-full bg-obsidian text-white font-bold text-sm hover:bg-kabira hover:text-obsidian active:scale-95 transition-all cursor-pointer">
-            Book Package
-          </button>
-        </article>
-
-        <!-- Package 4 -->
-        <article class="snap-start shrink-0 w-[84vw] sm:w-[340px] md:w-auto bg-white text-obsidian rounded-3xl p-6 border border-obsidian/10 flex flex-col justify-between relative shadow-soft">
-          <span class="absolute top-4 right-4 px-3 py-1 rounded-full bg-sand text-kabira-warm text-[10px] font-bold uppercase tracking-wider">Save ₹750</span>
-          <div>
-            <p class="text-[11px] uppercase tracking-widest text-kabira-warm font-semibold">Unisex Self-Care</p>
-            <h3 class="font-serif text-2xl font-semibold mt-1.5">Hair Spa &amp; Style Refresh</h3>
-            <div class="flex items-baseline gap-2 mt-2 mb-5">
-              <span class="font-serif text-3xl font-bold text-obsidian">₹2,499</span>
-              <span class="text-xs text-muted line-through">₹3,250</span>
-            </div>
-            <ul class="space-y-2 text-sm text-muted mb-6">
-              <li class="flex gap-2"><span class="text-kabira-warm">✓</span><span>Custom Designer Haircut</span></li>
-              <li class="flex gap-2"><span class="text-kabira-warm">✓</span><span>Deep Repair Olaplex Hair Spa</span></li>
-              <li class="flex gap-2"><span class="text-kabira-warm">✓</span><span>Head &amp; Shoulder Massage</span></li>
-              <li class="flex gap-2"><span class="text-kabira-warm">✓</span><span>Signature Gloss Blow-Dry</span></li>
-            </ul>
-          </div>
-          <button type="button" onclick="selectAndBook('Hair Spa & Style Refresh (₹2,499)')" class="w-full min-h-[48px] rounded-full bg-obsidian text-white font-bold text-sm hover:bg-kabira hover:text-obsidian active:scale-95 transition-all cursor-pointer">
-            Book Package
-          </button>
-        </article>
+      <!-- Empty Search State -->
+      <div id="services-empty" class="hidden text-center py-12 bg-white rounded-3xl border border-obsidian/10">
+        <p class="font-serif text-xl text-obsidian">No matching services found</p>
+        <p class="text-sm text-muted mt-1">Try searching for "Haircut", "Keratin", "Facial", or "Bridal".</p>
+        <button type="button" id="reset-search-btn" class="mt-4 min-h-[44px] px-6 rounded-full bg-obsidian text-kabira text-xs font-bold cursor-pointer">
+          View All Services
+        </button>
       </div>
     </div>
   </section>
 
   <!-- =========================================================
-       6. BRIDAL SPOTLIGHT (WITH EXACT 4-LINE K WATERMARK)
+       4. BRIDAL COUTURE & SIGNATURE RITUALS (ZERO-DISCOUNT)
   ========================================================== -->
-  <section id="bridal" class="py-14 sm:py-20 bg-ivory">
-    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+  <section id="bridal" class="py-14 sm:py-20 bg-sand/75 border-y border-obsidian/5">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-12">
+      <!-- Editorial Bridal Spotlight -->
       <div class="relative rounded-[2rem] overflow-hidden bg-obsidian text-ivory shadow-2xl border border-kabira/30">
-        <!-- Exact 4-Line K Watermark -->
+        <!-- Subtle 4-Line K Watermark -->
         <svg viewBox="0 0 100 100" class="pointer-events-none absolute -left-10 -bottom-10 w-64 h-64 opacity-[0.07]" aria-hidden="true">
           <g stroke="#F4AF00" stroke-width="2.4" fill="none">
             <line x1="30" y1="20" x2="30" y2="80" />
@@ -508,22 +431,22 @@
 
         <div class="grid grid-cols-1 lg:grid-cols-12 items-stretch">
           <div class="lg:col-span-7 p-6 sm:p-12 lg:p-14 flex flex-col justify-center relative z-10">
-            <span class="text-xs uppercase tracking-[0.26em] text-kabira font-bold mb-3">Bhopal Bridal Studio</span>
+            <span class="text-xs uppercase tracking-[0.26em] text-kabira font-bold mb-3">Bridal Couture Studio</span>
             <h2 class="font-serif font-semibold leading-tight text-white mb-4" style="font-size: clamp(1.75rem, 4.2vw, 3rem);">
-              Timeless Bridal Artistry for Your <span class="italic text-kabira font-normal">Big Day</span>
+              Timeless Bridal Artistry for Your <span class="italic text-kabira font-normal">Celebration</span>
             </h2>
             <p class="text-ivory/80 text-sm sm:text-base leading-relaxed mb-6">
-              From radiant HD &amp; Airbrush Bridal Makeup to Engagement, Sangeet, and on-venue draping across Bhopal, our senior artists craft skin-like, camera-ready looks that last through every celebration.
+              From breathable HD &amp; Airbrush Bridal Makeup to private pre-wedding consultations and on-venue draping across Bhopal, our senior artists work exclusively with MAC, Huda Beauty, Olaplex, and Kérastase.
             </p>
             <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 mb-7 text-sm text-ivory/90">
-              <div class="flex items-center gap-2"><span class="w-1.5 h-1.5 rounded-full bg-kabira"></span>HD &amp; Airbrush Bridal Glam</div>
+              <div class="flex items-center gap-2"><span class="w-1.5 h-1.5 rounded-full bg-kabira"></span>HD &amp; Airbrush Bridal Artistry</div>
+              <div class="flex items-center gap-2"><span class="w-1.5 h-1.5 rounded-full bg-kabira"></span>Private Bridal Consultations</div>
+              <div class="flex items-center gap-2"><span class="w-1.5 h-1.5 rounded-full bg-kabira"></span>MAC, Huda, Olaplex &amp; Kérastase</div>
               <div class="flex items-center gap-2"><span class="w-1.5 h-1.5 rounded-full bg-kabira"></span>On-Venue Draping in Bhopal</div>
-              <div class="flex items-center gap-2"><span class="w-1.5 h-1.5 rounded-full bg-kabira"></span>MAC, Huda &amp; Charlotte Tilbury</div>
-              <div class="flex items-center gap-2"><span class="w-1.5 h-1.5 rounded-full bg-kabira"></span>Pre-Wedding Bridal Trials</div>
             </div>
             <div>
-              <button type="button" onclick="selectAndBook('Bridal Trial & Consultation (₹2,500)')" class="w-full sm:w-auto min-h-[52px] px-8 rounded-full bg-kabira text-obsidian font-bold text-sm sm:text-base hover:bg-kabira-soft active:scale-95 transition-all shadow-gold cursor-pointer">
-                Book Bridal Trial &rarr;
+              <button type="button" onclick="openQuickBook('Bridal Consultation & Trial (₹2,500)')" class="w-full sm:w-auto min-h-[52px] px-8 rounded-full bg-kabira text-obsidian font-bold text-sm sm:text-base hover:bg-kabira-soft active:scale-95 transition-all shadow-gold cursor-pointer">
+                Book Bridal Consultation &rarr;
               </button>
             </div>
           </div>
@@ -539,23 +462,110 @@
           </div>
         </div>
       </div>
+
+      <!-- 4 Understated Signature Experiences / Rituals -->
+      <div>
+        <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-3 mb-7">
+          <div>
+            <span class="text-xs uppercase tracking-[0.25em] text-kabira-warm font-bold">Curated Journeys</span>
+            <h3 class="font-serif font-semibold text-obsidian mt-1" style="font-size: clamp(1.5rem, 3.5vw, 2.25rem);">
+              Signature Rituals &amp; Experiences
+            </h3>
+          </div>
+          <p class="text-xs font-semibold text-kabira-warm md:hidden">Swipe to explore &rarr;</p>
+        </div>
+
+        <div class="flex md:grid md:grid-cols-2 lg:grid-cols-4 gap-4 sm:gap-5 overflow-x-auto md:overflow-visible snap-x snap-mandatory no-scrollbar pb-4 -mx-4 px-4 md:mx-0 md:px-0">
+          <!-- Ritual 1 -->
+          <article class="snap-start shrink-0 w-[84vw] sm:w-[330px] md:w-auto bg-obsidian text-ivory rounded-3xl p-6 border border-kabira/45 flex flex-col justify-between">
+            <div>
+              <p class="text-[11px] uppercase tracking-widest text-kabira font-semibold">Bridal Signature</p>
+              <h4 class="font-serif text-2xl font-semibold mt-1.5">Royal Bridal Couture</h4>
+              <p class="font-serif text-2xl font-bold text-kabira mt-2 mb-4">₹18,500</p>
+              <ul class="space-y-2 text-sm text-ivory/80 mb-6">
+                <li class="flex gap-2"><span class="text-kabira">&bull;</span><span>HD or Airbrush Bridal Makeup</span></li>
+                <li class="flex gap-2"><span class="text-kabira">&bull;</span><span>Couture Hairstyling &amp; Floral Set</span></li>
+                <li class="flex gap-2"><span class="text-kabira">&bull;</span><span>Lehenga &amp; Dupatta Draping</span></li>
+                <li class="flex gap-2"><span class="text-kabira">&bull;</span><span>Luxury Lashes &amp; Touch-Up Kit</span></li>
+              </ul>
+            </div>
+            <button type="button" onclick="openQuickBook('Royal Bridal Couture (₹18,500)')" class="w-full min-h-[48px] rounded-full bg-kabira text-obsidian font-bold text-sm hover:bg-kabira-soft active:scale-95 transition-all cursor-pointer">
+              Reserve Experience
+            </button>
+          </article>
+
+          <!-- Ritual 2 -->
+          <article class="snap-start shrink-0 w-[84vw] sm:w-[330px] md:w-auto bg-white text-obsidian rounded-3xl p-6 border border-obsidian/10 flex flex-col justify-between shadow-soft">
+            <div>
+              <p class="text-[11px] uppercase tracking-widest text-kabira-warm font-semibold">Multi-Session</p>
+              <h4 class="font-serif text-2xl font-semibold mt-1.5">Pre-Bridal Radiance Ritual</h4>
+              <p class="font-serif text-2xl font-bold text-obsidian mt-2 mb-4">₹12,500</p>
+              <ul class="space-y-2 text-sm text-muted mb-6">
+                <li class="flex gap-2"><span class="text-kabira-warm">&bull;</span><span>Hydra-Radiance Facial Therapy</span></li>
+                <li class="flex gap-2"><span class="text-kabira-warm">&bull;</span><span>Full Body Polishing &amp; De-Tan</span></li>
+                <li class="flex gap-2"><span class="text-kabira-warm">&bull;</span><span>Kérastase Nourishing Hair Spa</span></li>
+                <li class="flex gap-2"><span class="text-kabira-warm">&bull;</span><span>Spa Manicure &amp; Pedicure</span></li>
+              </ul>
+            </div>
+            <button type="button" onclick="openQuickBook('Pre-Bridal Radiance Ritual (₹12,500)')" class="w-full min-h-[48px] rounded-full bg-obsidian text-white font-bold text-sm hover:bg-kabira hover:text-obsidian active:scale-95 transition-all cursor-pointer">
+              Reserve Experience
+            </button>
+          </article>
+
+          <!-- Ritual 3 -->
+          <article class="snap-start shrink-0 w-[84vw] sm:w-[330px] md:w-auto bg-white text-obsidian rounded-3xl p-6 border border-obsidian/10 flex flex-col justify-between shadow-soft">
+            <div>
+              <p class="text-[11px] uppercase tracking-widest text-kabira-warm font-semibold">Hair Craft</p>
+              <h4 class="font-serif text-2xl font-semibold mt-1.5">Signature Hair Revival</h4>
+              <p class="font-serif text-2xl font-bold text-obsidian mt-2 mb-4">₹2,800</p>
+              <ul class="space-y-2 text-sm text-muted mb-6">
+                <li class="flex gap-2"><span class="text-kabira-warm">&bull;</span><span>Bespoke Precision Haircut</span></li>
+                <li class="flex gap-2"><span class="text-kabira-warm">&bull;</span><span>Olaplex Bond-Repair Spa</span></li>
+                <li class="flex gap-2"><span class="text-kabira-warm">&bull;</span><span>Relaxing Scalp Massage</span></li>
+                <li class="flex gap-2"><span class="text-kabira-warm">&bull;</span><span>Signature Gloss Blow-Dry</span></li>
+              </ul>
+            </div>
+            <button type="button" onclick="openQuickBook('Signature Hair Revival (₹2,800)')" class="w-full min-h-[48px] rounded-full bg-obsidian text-white font-bold text-sm hover:bg-kabira hover:text-obsidian active:scale-95 transition-all cursor-pointer">
+              Reserve Experience
+            </button>
+          </article>
+
+          <!-- Ritual 4 -->
+          <article class="snap-start shrink-0 w-[84vw] sm:w-[330px] md:w-auto bg-white text-obsidian rounded-3xl p-6 border border-obsidian/10 flex flex-col justify-between shadow-soft">
+            <div>
+              <p class="text-[11px] uppercase tracking-widest text-kabira-warm font-semibold">Event Styling</p>
+              <h4 class="font-serif text-2xl font-semibold mt-1.5">Occasion Glam Experience</h4>
+              <p class="font-serif text-2xl font-bold text-obsidian mt-2 mb-4">₹5,200</p>
+              <ul class="space-y-2 text-sm text-muted mb-6">
+                <li class="flex gap-2"><span class="text-kabira-warm">&bull;</span><span>HD Occasion Makeup</span></li>
+                <li class="flex gap-2"><span class="text-kabira-warm">&bull;</span><span>Soft Waves or Editorial Updo</span></li>
+                <li class="flex gap-2"><span class="text-kabira-warm">&bull;</span><span>Saree or Outfit Draping</span></li>
+                <li class="flex gap-2"><span class="text-kabira-warm">&bull;</span><span>Gel Polish Finishing</span></li>
+              </ul>
+            </div>
+            <button type="button" onclick="openQuickBook('Occasion Glam Experience (₹5,200)')" class="w-full min-h-[48px] rounded-full bg-obsidian text-white font-bold text-sm hover:bg-kabira hover:text-obsidian active:scale-95 transition-all cursor-pointer">
+              Reserve Experience
+            </button>
+          </article>
+        </div>
+      </div>
     </div>
   </section>
 
   <!-- =========================================================
-       7. LOOKBOOK GALLERY (SWIPEABLE FILTERS + TOUCH LIGHTBOX)
+       5. LOOKBOOK GALLERY WITH TOUCH-SWIPE LIGHTBOX
   ========================================================== -->
-  <section id="gallery" class="py-14 sm:py-20 bg-sand/70 border-y border-obsidian/5">
+  <section id="lookbook" class="py-14 sm:py-20 bg-ivory">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
       <div class="text-center max-w-2xl mx-auto mb-7">
         <span class="text-xs uppercase tracking-[0.25em] text-kabira-warm font-bold">Portfolio</span>
         <h2 class="font-serif font-semibold text-obsidian mt-2" style="font-size: clamp(1.75rem, 4vw, 2.75rem);">
           Lookbook Gallery
         </h2>
-        <p class="text-muted text-sm mt-2">Tap any photo to open full-screen &amp; swipe through our transformations.</p>
+        <p class="text-muted text-sm mt-2">Tap any image to view full-screen and swipe through our craft.</p>
       </div>
 
-      <!-- Swipeable Gallery Filter Tabs -->
+      <!-- Swipeable Gallery Filters -->
       <div class="flex items-center sm:justify-center gap-2.5 overflow-x-auto no-scrollbar pb-3 mb-7 -mx-4 px-4 sm:mx-0 sm:px-0">
         <button type="button" data-gal="all" class="gallery-tab filter-pill active shrink-0 min-h-[44px] px-5 rounded-full border border-obsidian/15 bg-white text-obsidian text-xs sm:text-sm font-medium cursor-pointer">All</button>
         <button type="button" data-gal="bridal" class="gallery-tab filter-pill shrink-0 min-h-[44px] px-5 rounded-full border border-obsidian/15 bg-white text-obsidian text-xs sm:text-sm font-medium cursor-pointer">Bridal</button>
@@ -564,7 +574,6 @@
         <button type="button" data-gal="studio" class="gallery-tab filter-pill shrink-0 min-h-[44px] px-5 rounded-full border border-obsidian/15 bg-white text-obsidian text-xs sm:text-sm font-medium cursor-pointer">Studio</button>
       </div>
 
-      <!-- 2-Col Mobile Grid, 4-Col Desktop Grid -->
       <div id="gallery-grid" class="grid grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-5">
         <!-- Populated by JS -->
       </div>
@@ -572,106 +581,35 @@
   </section>
 
   <!-- =========================================================
-       8. MEET OUR SPECIALISTS (MOBILE SWIPE CAROUSEL -> GRID)
+       6. CLIENT REVIEWS & BHOPAL BRANCHES
   ========================================================== -->
-  <section id="stylists" class="py-14 sm:py-20 bg-ivory">
-    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-      <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-3 mb-8">
-        <div>
-          <span class="text-xs uppercase tracking-[0.25em] text-kabira-warm font-bold">The Artisans</span>
-          <h2 class="font-serif font-semibold text-obsidian mt-1.5" style="font-size: clamp(1.75rem, 4vw, 2.75rem);">
-            Meet Our Specialists
-          </h2>
-        </div>
-        <p class="text-xs font-semibold text-kabira-warm md:hidden">Swipe to explore &rarr;</p>
-      </div>
-
-      <div class="flex md:grid md:grid-cols-2 lg:grid-cols-4 gap-4 sm:gap-6 overflow-x-auto md:overflow-visible snap-x snap-mandatory no-scrollbar pb-4 -mx-4 px-4 md:mx-0 md:px-0">
-        <!-- Specialist 1 -->
-        <div class="snap-start shrink-0 w-[76vw] sm:w-[290px] md:w-auto bg-white rounded-3xl overflow-hidden border border-obsidian/10 shadow-soft">
-          <div class="aspect-square img-fallback relative">
-            <img src="https://images.unsplash.com/photo-1580618672591-eb180b1a973f?auto=format&fit=crop&w=600&q=80" alt="Kabir Malhotra" class="w-full h-full object-cover object-top" onerror="this.style.display='none'" />
-            <span class="absolute bottom-3 left-3 px-3 py-1 rounded-full bg-obsidian/85 text-kabira text-[11px] font-bold">10+ Yrs Exp.</span>
-          </div>
-          <div class="p-5">
-            <h3 class="font-serif text-xl font-semibold text-obsidian">Kabir Malhotra</h3>
-            <p class="text-xs uppercase tracking-wider text-kabira-warm font-bold mt-0.5">Senior Hair Director</p>
-            <p class="text-sm text-muted mt-2.5 leading-relaxed">Precision cuts, dimensional balayage, and restorative keratin smoothing.</p>
-          </div>
-        </div>
-
-        <!-- Specialist 2 -->
-        <div class="snap-start shrink-0 w-[76vw] sm:w-[290px] md:w-auto bg-white rounded-3xl overflow-hidden border border-obsidian/10 shadow-soft">
-          <div class="aspect-square img-fallback relative">
-            <img src="https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?auto=format&fit=crop&w=600&q=80" alt="Meera Deshmukh" class="w-full h-full object-cover object-top" onerror="this.style.display='none'" />
-            <span class="absolute bottom-3 left-3 px-3 py-1 rounded-full bg-obsidian/85 text-kabira text-[11px] font-bold">8+ Yrs Exp.</span>
-          </div>
-          <div class="p-5">
-            <h3 class="font-serif text-xl font-semibold text-obsidian">Meera Deshmukh</h3>
-            <p class="text-xs uppercase tracking-wider text-kabira-warm font-bold mt-0.5">Lead Bridal MUA</p>
-            <p class="text-sm text-muted mt-2.5 leading-relaxed">Soft-glam HD &amp; Airbrush bridal looks customized for Indian skin tones.</p>
-          </div>
-        </div>
-
-        <!-- Specialist 3 -->
-        <div class="snap-start shrink-0 w-[76vw] sm:w-[290px] md:w-auto bg-white rounded-3xl overflow-hidden border border-obsidian/10 shadow-soft">
-          <div class="aspect-square img-fallback relative">
-            <img src="https://images.unsplash.com/photo-1594824476967-48c8b964273f?auto=format&fit=crop&w=600&q=80" alt="Neha Saxena" class="w-full h-full object-cover object-top" onerror="this.style.display='none'" />
-            <span class="absolute bottom-3 left-3 px-3 py-1 rounded-full bg-obsidian/85 text-kabira text-[11px] font-bold">7+ Yrs Exp.</span>
-          </div>
-          <div class="p-5">
-            <h3 class="font-serif text-xl font-semibold text-obsidian">Neha Saxena</h3>
-            <p class="text-xs uppercase tracking-wider text-kabira-warm font-bold mt-0.5">Skin &amp; Aesthetics Expert</p>
-            <p class="text-sm text-muted mt-2.5 leading-relaxed">Hydra-glow facials, pre-bridal skin prep, and calming botanical rituals.</p>
-          </div>
-        </div>
-
-        <!-- Specialist 4 -->
-        <div class="snap-start shrink-0 w-[76vw] sm:w-[290px] md:w-auto bg-white rounded-3xl overflow-hidden border border-obsidian/10 shadow-soft">
-          <div class="aspect-square img-fallback relative">
-            <img src="https://images.unsplash.com/photo-1544005313-94ddf0286df2?auto=format&fit=crop&w=600&q=80" alt="Riya Chaturvedi" class="w-full h-full object-cover object-top" onerror="this.style.display='none'" />
-            <span class="absolute bottom-3 left-3 px-3 py-1 rounded-full bg-obsidian/85 text-kabira text-[11px] font-bold">6+ Yrs Exp.</span>
-          </div>
-          <div class="p-5">
-            <h3 class="font-serif text-xl font-semibold text-obsidian">Riya Chaturvedi</h3>
-            <p class="text-xs uppercase tracking-wider text-kabira-warm font-bold mt-0.5">Nail Art Specialist</p>
-            <p class="text-sm text-muted mt-2.5 leading-relaxed">Luxury gel extensions, bridal chrome accents, and classic French tips.</p>
-          </div>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- =========================================================
-       9. CLIENT REVIEWS (MOBILE SWIPE CAROUSEL -> 3-COL GRID)
-  ========================================================== -->
-  <section id="reviews" class="py-14 sm:py-20 bg-sand/70 border-y border-obsidian/5">
+  <section id="reviews" class="py-14 sm:py-20 bg-sand/75 border-t border-obsidian/5">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
       <div class="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-8">
         <div>
-          <span class="text-xs uppercase tracking-[0.25em] text-kabira-warm font-bold">Client Love</span>
+          <span class="text-xs uppercase tracking-[0.25em] text-kabira-warm font-bold">Client Stories</span>
           <h2 class="font-serif font-semibold text-obsidian mt-1.5" style="font-size: clamp(1.75rem, 4vw, 2.75rem);">
-            Loved Across Bhopal
+            Trusted Across Bhopal
           </h2>
         </div>
         <div class="inline-flex items-center gap-3 bg-white px-5 py-3 rounded-2xl border border-kabira/40 shadow-soft self-start">
           <span class="font-serif text-2xl font-bold text-obsidian">4.8</span>
           <div>
             <div class="text-kabira text-sm tracking-widest">★★★★★</div>
-            <p class="text-[11px] text-muted">425+ Verified Reviews</p>
+            <p class="text-[11px] text-muted">425+ Verified Client Reviews</p>
           </div>
         </div>
       </div>
 
       <div class="flex md:grid md:grid-cols-3 gap-4 sm:gap-6 overflow-x-auto md:overflow-visible snap-x snap-mandatory no-scrollbar pb-4 -mx-4 px-4 md:mx-0 md:px-0">
-        <article class="snap-start shrink-0 w-[84vw] sm:w-[360px] md:w-auto bg-white p-6 rounded-3xl border border-obsidian/10 flex flex-col justify-between shadow-soft">
+        <article class="snap-start shrink-0 w-[84vw] sm:w-[350px] md:w-auto bg-white p-6 rounded-3xl border border-obsidian/10 flex flex-col justify-between shadow-soft">
           <div>
             <div class="flex items-center justify-between mb-3">
               <span class="text-[11px] font-bold uppercase tracking-wider text-kabira-warm bg-sand px-3 py-1 rounded-full">Keratin &amp; Cut</span>
               <span class="text-kabira text-sm">★★★★★</span>
             </div>
             <p class="text-sm text-obsidian/85 leading-relaxed">
-              "Got my keratin smoothing and layered cut at the Chinar Fortune City studio. My hair feels weightless and glossy. Easily the most attentive stylists in Bhopal."
+              "Got my keratin smoothing and layered cut at Chinar Fortune City. My hair feels weightless and glossy—easily the most attentive stylists in Bhopal."
             </p>
           </div>
           <div class="mt-5 pt-4 border-t border-obsidian/10 flex items-center gap-3">
@@ -683,14 +621,14 @@
           </div>
         </article>
 
-        <article class="snap-start shrink-0 w-[84vw] sm:w-[360px] md:w-auto bg-white p-6 rounded-3xl border border-obsidian/10 flex flex-col justify-between shadow-soft">
+        <article class="snap-start shrink-0 w-[84vw] sm:w-[350px] md:w-auto bg-white p-6 rounded-3xl border border-obsidian/10 flex flex-col justify-between shadow-soft">
           <div>
             <div class="flex items-center justify-between mb-3">
-              <span class="text-[11px] font-bold uppercase tracking-wider text-kabira-warm bg-sand px-3 py-1 rounded-full">Bridal Makeup</span>
+              <span class="text-[11px] font-bold uppercase tracking-wider text-kabira-warm bg-sand px-3 py-1 rounded-full">Bridal Couture</span>
               <span class="text-kabira text-sm">★★★★★</span>
             </div>
             <p class="text-sm text-obsidian/85 leading-relaxed">
-              "Booked the Royal Bridal Package for my wedding. Meera gave me a timeless, breathable airbrush finish that stayed flawless from pheras to reception."
+              "Booked Royal Bridal Couture for my wedding. The airbrush finish felt like second skin and stayed flawless from pheras through the reception."
             </p>
           </div>
           <div class="mt-5 pt-4 border-t border-obsidian/10 flex items-center gap-3">
@@ -702,14 +640,14 @@
           </div>
         </article>
 
-        <article class="snap-start shrink-0 w-[84vw] sm:w-[360px] md:w-auto bg-white p-6 rounded-3xl border border-obsidian/10 flex flex-col justify-between shadow-soft">
+        <article class="snap-start shrink-0 w-[84vw] sm:w-[350px] md:w-auto bg-white p-6 rounded-3xl border border-obsidian/10 flex flex-col justify-between shadow-soft">
           <div>
             <div class="flex items-center justify-between mb-3">
-              <span class="text-[11px] font-bold uppercase tracking-wider text-kabira-warm bg-sand px-3 py-1 rounded-full">Grooming &amp; Hygiene</span>
+              <span class="text-[11px] font-bold uppercase tracking-wider text-kabira-warm bg-sand px-3 py-1 rounded-full">Grooming &amp; Ambience</span>
               <span class="text-kabira text-sm">★★★★★</span>
             </div>
             <p class="text-sm text-obsidian/85 leading-relaxed">
-              "Spotless hygiene, warm ambience, and zero wait time when pre-booked. Visited the Katara Hills branch for a haircut and beard styling—top-notch craftsmanship."
+              "Spotless hygiene, calm luxury ambience, and zero wait time when pre-booked. Visited the Katara Hills studio for a haircut and beard styling—impeccable."
             </p>
           </div>
           <div class="mt-5 pt-4 border-t border-obsidian/10 flex items-center gap-3">
@@ -724,125 +662,64 @@
     </div>
   </section>
 
-  <!-- =========================================================
-       10. PHONE-FIRST INTERACTIVE BOOKING FORM
-  ========================================================== -->
-  <section id="booking" class="py-14 sm:py-20 bg-ivory">
-    <div class="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8">
-      <div class="text-center mb-8">
-        <span class="text-xs uppercase tracking-[0.25em] text-kabira-warm font-bold">Instant Reservation</span>
+  <!-- BHOPAL BRANCHES -->
+  <section id="branches" class="py-14 sm:py-20 bg-ivory border-t border-obsidian/5">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="text-center max-w-2xl mx-auto mb-10">
+        <span class="text-xs uppercase tracking-[0.25em] text-kabira-warm font-bold">Visit Our Studios</span>
         <h2 class="font-serif font-semibold text-obsidian mt-2" style="font-size: clamp(1.75rem, 4vw, 2.75rem);">
-          Book Your Appointment
+          Our Bhopal Branches
         </h2>
-        <p class="text-muted text-sm sm:text-base mt-2">
-          Select your Bhopal branch, service, and time slot—confirm in one tap on WhatsApp.
-        </p>
+        <p class="text-muted text-sm mt-2">Open Daily &bull; 11:00 AM &ndash; 8:30 PM</p>
       </div>
 
-      <div class="bg-white rounded-[1.75rem] border border-obsidian/10 shadow-soft p-5 sm:p-8 lg:p-10">
-        <form id="booking-form" class="space-y-6" novalidate>
-          <!-- Inline Error Banner -->
-          <div id="form-error" class="hidden p-4 rounded-2xl bg-red-50 border border-red-200 text-red-800 text-sm font-medium flex items-center gap-2.5">
-            <span>⚠️</span>
-            <span id="form-error-text">Please complete all required fields.</span>
-          </div>
-
-          <!-- 1. Large Tappable Branch Selector Cards -->
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+        <!-- Branch 1 -->
+        <div class="bg-white rounded-3xl p-6 sm:p-8 border border-obsidian/10 shadow-soft flex flex-col justify-between">
           <div>
-            <label class="block text-xs font-bold uppercase tracking-wider text-obsidian/80 mb-2.5">
-              1. Choose Bhopal Branch *
-            </label>
-            <input type="hidden" id="selected-branch" value="Chinar Fortune City (Hoshangabad Rd)" />
-            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
-              <button type="button" data-branch="Chinar Fortune City (Hoshangabad Rd)" class="branch-card active text-left p-4 rounded-2xl border-2 border-obsidian/15 transition-all cursor-pointer min-h-[68px]">
-                <p class="font-bold text-sm text-obsidian">Chinar Fortune City</p>
-                <p class="text-xs text-muted mt-0.5">Opp. Ashima Mall, Hoshangabad Rd</p>
-              </button>
-              <button type="button" data-branch="Katara Hills / Bagmugaliya" class="branch-card text-left p-4 rounded-2xl border-2 border-obsidian/15 transition-all cursor-pointer min-h-[68px]">
-                <p class="font-bold text-sm text-obsidian">Katara Hills / Bagmugaliya</p>
-                <p class="text-xs text-muted mt-0.5">Pebble Bay, Phase 2, Katara</p>
-              </button>
-            </div>
+            <span class="inline-block px-3 py-1 rounded-full bg-obsidian text-kabira text-[11px] font-bold uppercase tracking-wider mb-3">Studio 01</span>
+            <h3 class="font-serif text-2xl font-semibold text-obsidian">Chinar Fortune City</h3>
+            <p class="text-sm text-muted mt-2 leading-relaxed">
+              Shop No. 15, First Floor, Megal Mall, Maple High Street, Opposite Ashima Mall, Hoshangabad Road, Chinar Fortune City, Bhopal &ndash; 462026
+            </p>
+            <p class="text-xs font-semibold text-obsidian mt-4">🕒 Open Daily: 11:00 AM &ndash; 8:30 PM</p>
           </div>
+          <div class="mt-6 pt-5 border-t border-obsidian/10 space-y-2.5">
+            <div class="grid grid-cols-2 gap-2.5">
+              <a href="tel:+919109195951" class="min-h-[46px] rounded-full border border-obsidian/20 text-obsidian font-semibold text-xs sm:text-sm inline-flex items-center justify-center gap-1.5 hover:bg-sand transition-colors">
+                📞 Call
+              </a>
+              <a href="https://www.google.com/maps/search/?api=1&query=Kabira's+Salon+Megal+Mall+Maple+High+Street+Opposite+Ashima+Mall+Chinar+Fortune+City+Bhopal+462026" target="_blank" rel="noopener noreferrer" class="min-h-[46px] rounded-full border border-obsidian/20 text-obsidian font-semibold text-xs sm:text-sm inline-flex items-center justify-center gap-1.5 hover:bg-sand transition-colors">
+                📍 Directions
+              </a>
+            </div>
+            <button type="button" onclick="openQuickBook('', 'Chinar Fortune City')" class="w-full min-h-[48px] rounded-full bg-obsidian text-kabira font-bold text-sm hover:bg-kabira hover:text-obsidian active:scale-95 transition-all cursor-pointer">
+              Book This Branch &rarr;
+            </button>
+          </div>
+        </div>
 
-          <!-- 2. Service / Package Selector + Active Pill -->
+        <!-- Branch 2 -->
+        <div class="bg-white rounded-3xl p-6 sm:p-8 border border-obsidian/10 shadow-soft flex flex-col justify-between">
           <div>
-            <div class="flex items-center justify-between gap-2 mb-2">
-              <label for="service-select" class="block text-xs font-bold uppercase tracking-wider text-obsidian/80">
-                2. Select Service or Package *
-              </label>
-              <span id="selected-service-pill" class="hidden text-[11px] font-bold px-2.5 py-0.5 rounded-full bg-kabira/20 text-obsidian"></span>
-            </div>
-            <select id="service-select" required class="w-full min-h-[52px] px-4 rounded-2xl bg-sand/60 border border-obsidian/15 text-obsidian focus:outline-none focus:border-kabira focus:ring-2 focus:ring-kabira/30">
-              <option value="">-- Tap to Choose a Service --</option>
-            </select>
+            <span class="inline-block px-3 py-1 rounded-full bg-obsidian text-kabira text-[11px] font-bold uppercase tracking-wider mb-3">Studio 02</span>
+            <h3 class="font-serif text-2xl font-semibold text-obsidian">Katara Hills / Bagmugaliya</h3>
+            <p class="text-sm text-muted mt-2 leading-relaxed">
+              Pebble Bay, A-13, Phase 2, Bagmugaliya, Katara Hills, Bhopal &ndash; 462043
+            </p>
+            <p class="text-xs font-semibold text-obsidian mt-4">🕒 Open Daily: 11:00 AM &ndash; 8:30 PM</p>
           </div>
-
-          <!-- 3. Quick Date Picker (Today / Tomorrow / Custom) -->
-          <div>
-            <label for="booking-date" class="block text-xs font-bold uppercase tracking-wider text-obsidian/80 mb-2.5">
-              3. Preferred Date *
-            </label>
-            <div class="grid grid-cols-3 gap-2 mb-3">
-              <button type="button" id="date-today-btn" class="date-chip active min-h-[44px] rounded-xl border border-obsidian/15 bg-sand/50 text-xs font-semibold cursor-pointer">Today</button>
-              <button type="button" id="date-tomorrow-btn" class="date-chip min-h-[44px] rounded-xl border border-obsidian/15 bg-sand/50 text-xs font-semibold cursor-pointer">Tomorrow</button>
-              <button type="button" id="date-custom-btn" class="date-chip min-h-[44px] rounded-xl border border-obsidian/15 bg-sand/50 text-xs font-semibold cursor-pointer">Pick Date</button>
+          <div class="mt-6 pt-5 border-t border-obsidian/10 space-y-2.5">
+            <div class="grid grid-cols-2 gap-2.5">
+              <a href="tel:+919109195951" class="min-h-[46px] rounded-full border border-obsidian/20 text-obsidian font-semibold text-xs sm:text-sm inline-flex items-center justify-center gap-1.5 hover:bg-sand transition-colors">
+                📞 Call
+              </a>
+              <a href="https://www.google.com/maps/search/?api=1&query=Kabira's+Salon+Pebble+Bay+A-13+Phase+2+Bagmugaliya+Katara+Bhopal+462043" target="_blank" rel="noopener noreferrer" class="min-h-[46px] rounded-full border border-obsidian/20 text-obsidian font-semibold text-xs sm:text-sm inline-flex items-center justify-center gap-1.5 hover:bg-sand transition-colors">
+                📍 Directions
+              </a>
             </div>
-            <input type="date" id="booking-date" required class="w-full min-h-[52px] px-4 rounded-2xl bg-sand/60 border border-obsidian/15 text-obsidian focus:outline-none focus:border-kabira focus:ring-2 focus:ring-kabira/30" />
-          </div>
-
-          <!-- 4. Tappable Time Slot Chips (3-Col Mobile Grid, 48px height) -->
-          <div>
-            <label class="block text-xs font-bold uppercase tracking-wider text-obsidian/80 mb-2.5">
-              4. Preferred Time Slot (11:00 AM &ndash; 8:30 PM) *
-            </label>
-            <input type="hidden" id="selected-time" value="" />
-            <div id="time-slots" class="grid grid-cols-3 sm:grid-cols-4 gap-2">
-              <!-- Populated by JS -->
-            </div>
-          </div>
-
-          <!-- 5. Client Details (iOS-Friendly 16px Inputs) -->
-          <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
-            <div>
-              <label for="client-name" class="block text-xs font-bold uppercase tracking-wider text-obsidian/80 mb-2">
-                Your Name *
-              </label>
-              <input type="text" id="client-name" autocomplete="name" placeholder="e.g., Aditi Verma" required class="w-full min-h-[52px] px-4 rounded-2xl bg-sand/60 border border-obsidian/15 text-obsidian placeholder:text-muted/60 focus:outline-none focus:border-kabira focus:ring-2 focus:ring-kabira/30" />
-            </div>
-            <div>
-              <label for="client-phone" class="block text-xs font-bold uppercase tracking-wider text-obsidian/80 mb-2">
-                WhatsApp / Phone Number *
-              </label>
-              <input type="tel" id="client-phone" inputmode="numeric" autocomplete="tel" placeholder="e.g., 9876543210" required class="w-full min-h-[52px] px-4 rounded-2xl bg-sand/60 border border-obsidian/15 text-obsidian placeholder:text-muted/60 focus:outline-none focus:border-kabira focus:ring-2 focus:ring-kabira/30" />
-            </div>
-          </div>
-
-          <button type="submit" class="w-full min-h-[56px] rounded-full bg-obsidian text-kabira font-bold text-base tracking-wide hover:bg-kabira hover:text-obsidian active:scale-[0.98] transition-all shadow-soft cursor-pointer">
-            Confirm Appointment Request
-          </button>
-        </form>
-
-        <!-- Instant Confirmation Card -->
-        <div id="booking-confirmation" class="hidden animate-fade-up text-center">
-          <div class="w-16 h-16 rounded-full bg-emerald-100 text-emerald-700 flex items-center justify-center mx-auto mb-4 text-2xl font-bold">✓</div>
-          <span class="text-xs uppercase tracking-[0.22em] text-kabira-warm font-bold">Slot Reserved</span>
-          <h3 class="font-serif text-2xl sm:text-3xl font-semibold text-obsidian mt-1">See You at Kabira's!</h3>
-          <p class="text-xs text-muted mt-1">Booking Ref: <strong id="conf-ref" class="text-obsidian"></strong></p>
-
-          <div class="mt-6 bg-sand/70 rounded-2xl p-5 border border-kabira/35 text-left space-y-2.5 text-sm">
-            <div class="flex justify-between gap-3 border-b border-obsidian/10 pb-2"><span class="text-muted">Client</span><span id="conf-name" class="font-bold text-obsidian text-right"></span></div>
-            <div class="flex justify-between gap-3 border-b border-obsidian/10 pb-2"><span class="text-muted">Service</span><span id="conf-service" class="font-bold text-obsidian text-right"></span></div>
-            <div class="flex justify-between gap-3 border-b border-obsidian/10 pb-2"><span class="text-muted">Date &amp; Time</span><span id="conf-datetime" class="font-bold text-obsidian text-right"></span></div>
-            <div class="flex justify-between gap-3"><span class="text-muted">Branch</span><span id="conf-branch" class="font-bold text-obsidian text-right"></span></div>
-          </div>
-
-          <div class="mt-6 flex flex-col sm:flex-row gap-3 justify-center">
-            <a id="wa-confirm-btn" href="#" target="_blank" rel="noopener noreferrer" class="min-h-[52px] px-7 rounded-full bg-emerald-600 text-white font-bold text-sm inline-flex items-center justify-center gap-2 hover:bg-emerald-700 transition-colors">
-              <span>Confirm on WhatsApp</span>
-            </a>
-            <button type="button" id="book-again-btn" class="min-h-[52px] px-7 rounded-full border border-obsidian/20 text-obsidian font-semibold text-sm hover:bg-sand transition-colors cursor-pointer">
-              Book Another Slot
+            <button type="button" onclick="openQuickBook('', 'Katara Hills / Bagmugaliya')" class="w-full min-h-[48px] rounded-full bg-obsidian text-kabira font-bold text-sm hover:bg-kabira hover:text-obsidian active:scale-95 transition-all cursor-pointer">
+              Book This Branch &rarr;
             </button>
           </div>
         </div>
@@ -851,81 +728,28 @@
   </section>
 
   <!-- =========================================================
-       11. BHOPAL BRANCHES SECTION
+       7. ON-PAGE APPOINTMENT BOOKING SECTION
   ========================================================== -->
-  <section id="locations" class="py-14 sm:py-20 bg-sand/70 border-y border-obsidian/5">
-    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-      <div class="text-center max-w-2xl mx-auto mb-10">
-        <span class="text-xs uppercase tracking-[0.25em] text-kabira-warm font-bold">Visit Us</span>
+  <section id="booking" class="py-14 sm:py-20 bg-sand/75 border-t border-obsidian/5">
+    <div class="max-w-2xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="text-center mb-8">
+        <span class="text-xs uppercase tracking-[0.25em] text-kabira-warm font-bold">Direct Reservation</span>
         <h2 class="font-serif font-semibold text-obsidian mt-2" style="font-size: clamp(1.75rem, 4vw, 2.75rem);">
-          Our Bhopal Branches
+          Reserve Your Appointment
         </h2>
-        <p class="text-muted text-sm mt-2">Open All Days &bull; 11:00 AM &ndash; 8:30 PM</p>
+        <p class="text-muted text-sm sm:text-base mt-2">
+          Select your branch, service, and preferred slot—confirm directly on WhatsApp.
+        </p>
       </div>
 
-      <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
-        <!-- Branch 1 -->
-        <div class="bg-white rounded-3xl p-6 sm:p-8 border border-obsidian/10 shadow-soft flex flex-col justify-between">
-          <div>
-            <span class="inline-block px-3 py-1 rounded-full bg-obsidian text-kabira text-[11px] font-bold uppercase tracking-wider mb-3">Branch 01</span>
-            <h3 class="font-serif text-2xl font-semibold text-obsidian">Chinar Fortune City</h3>
-            <p class="text-sm text-muted mt-2 leading-relaxed">
-              Shop No. 15, First Floor, Megal Mall, Maple High Street, Opposite Ashima Mall, Hoshangabad Road, Chinar Fortune City, Bhopal &ndash; 462026
-            </p>
-            <p class="text-xs font-semibold text-obsidian mt-4">🕒 Open All Days: 11:00 AM &ndash; 8:30 PM</p>
-          </div>
-          <div class="grid grid-cols-2 gap-3 mt-6 pt-5 border-t border-obsidian/10">
-            <a href="tel:+919109195951" class="min-h-[48px] rounded-full bg-obsidian text-white font-bold text-xs sm:text-sm inline-flex items-center justify-center gap-1.5 hover:bg-kabira hover:text-obsidian transition-colors">
-              📞 Call Branch
-            </a>
-            <a href="https://www.google.com/maps/search/?api=1&query=Kabira's+Salon+Megal+Mall+Maple+High+Street+Opposite+Ashima+Mall+Chinar+Fortune+City+Bhopal+462026" target="_blank" rel="noopener noreferrer" class="min-h-[48px] rounded-full border border-obsidian/20 text-obsidian font-bold text-xs sm:text-sm inline-flex items-center justify-center gap-1.5 hover:bg-sand transition-colors">
-              📍 Get Directions
-            </a>
-          </div>
-        </div>
-
-        <!-- Branch 2 -->
-        <div class="bg-white rounded-3xl p-6 sm:p-8 border border-obsidian/10 shadow-soft flex flex-col justify-between">
-          <div>
-            <span class="inline-block px-3 py-1 rounded-full bg-obsidian text-kabira text-[11px] font-bold uppercase tracking-wider mb-3">Branch 02</span>
-            <h3 class="font-serif text-2xl font-semibold text-obsidian">Katara Hills / Bagmugaliya</h3>
-            <p class="text-sm text-muted mt-2 leading-relaxed">
-              Pebble Bay, A-13, Phase 2, Bagmugaliya, Katara Hills, Bhopal &ndash; 462043
-            </p>
-            <p class="text-xs font-semibold text-obsidian mt-4">🕒 Open All Days: 11:00 AM &ndash; 8:30 PM</p>
-          </div>
-          <div class="grid grid-cols-2 gap-3 mt-6 pt-5 border-t border-obsidian/10">
-            <a href="tel:+919109195951" class="min-h-[48px] rounded-full bg-obsidian text-white font-bold text-xs sm:text-sm inline-flex items-center justify-center gap-1.5 hover:bg-kabira hover:text-obsidian transition-colors">
-              📞 Call Branch
-            </a>
-            <a href="https://www.google.com/maps/search/?api=1&query=Kabira's+Salon+Pebble+Bay+A-13+Phase+2+Bagmugaliya+Katara+Bhopal+462043" target="_blank" rel="noopener noreferrer" class="min-h-[48px] rounded-full border border-obsidian/20 text-obsidian font-bold text-xs sm:text-sm inline-flex items-center justify-center gap-1.5 hover:bg-sand transition-colors">
-              📍 Get Directions
-            </a>
-          </div>
-        </div>
+      <div id="page-booking-mount" class="bg-white rounded-[1.75rem] border border-obsidian/10 shadow-soft p-5 sm:p-8">
+        <!-- Rendered cleanly by JS booking widget -->
       </div>
     </div>
   </section>
 
   <!-- =========================================================
-       12. INTERACTIVE FAQ ACCORDION (56PX+ TOUCH TARGETS)
-  ========================================================== -->
-  <section id="faq" class="py-14 sm:py-20 bg-ivory">
-    <div class="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8">
-      <div class="text-center mb-10">
-        <span class="text-xs uppercase tracking-[0.25em] text-kabira-warm font-bold">Questions</span>
-        <h2 class="font-serif font-semibold text-obsidian mt-2" style="font-size: clamp(1.75rem, 4vw, 2.75rem);">
-          Frequently Asked Questions
-        </h2>
-      </div>
-      <div id="faq-list" class="space-y-3">
-        <!-- Populated by JS -->
-      </div>
-    </div>
-  </section>
-
-  <!-- =========================================================
-       13. FOOTER WITH EXACT FULL LOGO (EXTRA MOBILE PADDING)
+       FOOTER WITH EXACT FULL KABIRA'S EMBLEM
   ========================================================== -->
   <footer class="bg-obsidian text-ivory/80 pt-14 pb-28 md:pb-12 border-t border-kabira/20">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
@@ -949,29 +773,28 @@
             <text x="100" y="149" text-anchor="middle" fill="#E5A93B" font-family="'Plus Jakarta Sans', sans-serif" font-weight="500" font-size="8.4">&ldquo;Where Passion And Creativity Meets&rdquo;</text>
           </svg>
           <p class="text-sm text-ivory/70 max-w-sm leading-relaxed">
-            Bhopal's premier unisex salon for luxury hair, bridal makeup, skin rituals, and nail artistry. Follow us on Instagram <span class="text-kabira font-semibold">@kabirassalon.bhopal</span>.
+            Bhopal's established destination for luxury hair, bridal artistry, skin rituals, and nail craft. Follow us <span class="text-kabira font-semibold">@kabirassalon.bhopal</span>.
           </p>
         </div>
 
         <!-- Quick Links -->
         <div class="md:col-span-3 space-y-2.5 text-center md:text-left">
-          <h4 class="text-xs uppercase tracking-widest text-kabira font-bold">Explore</h4>
+          <h4 class="text-xs uppercase tracking-widest text-kabira font-bold">Navigate</h4>
           <ul class="space-y-2 text-sm">
-            <li><a href="#services" class="hover:text-kabira">Services &amp; Pricing</a></li>
-            <li><a href="#packages" class="hover:text-kabira">Bridal Packages</a></li>
-            <li><a href="#gallery" class="hover:text-kabira">Lookbook Gallery</a></li>
-            <li><a href="#stylists" class="hover:text-kabira">Our Specialists</a></li>
-            <li><a href="#faq" class="hover:text-kabira">FAQ</a></li>
+            <li><a href="#services" class="hover:text-kabira">Services &amp; Search</a></li>
+            <li><a href="#bridal" class="hover:text-kabira">Bridal &amp; Rituals</a></li>
+            <li><a href="#lookbook" class="hover:text-kabira">Lookbook Gallery</a></li>
+            <li><a href="#branches" class="hover:text-kabira">Bhopal Branches</a></li>
           </ul>
         </div>
 
-        <!-- Branches & Contact -->
+        <!-- Studios & Contact -->
         <div class="md:col-span-4 space-y-2.5 text-center md:text-left text-sm">
           <h4 class="text-xs uppercase tracking-widest text-kabira font-bold">Bhopal Studios</h4>
           <p class="text-ivory/80"><strong>Chinar Fortune City:</strong> Opp. Ashima Mall, Hoshangabad Rd</p>
           <p class="text-ivory/80"><strong>Katara Hills:</strong> Pebble Bay, Phase 2, Bagmugaliya</p>
           <p class="text-ivory/90 pt-1">Phone: <a href="tel:+919109195951" class="text-kabira font-semibold">+91 91091 95951</a></p>
-          <p class="text-xs text-ivory/55">Open All Days: 11:00 AM &ndash; 8:30 PM</p>
+          <p class="text-xs text-ivory/55">Open Daily: 11:00 AM &ndash; 8:30 PM</p>
         </div>
       </div>
 
@@ -982,22 +805,22 @@
   </footer>
 
   <!-- =========================================================
-       14. STICKY MOBILE BOTTOM ACTION BAR (< 768px ONLY)
+       STICKY MOBILE BOTTOM ACTION BAR (< 768px)
   ========================================================== -->
   <nav aria-label="Mobile Quick Actions" class="md:hidden fixed bottom-0 left-0 right-0 z-40 bg-obsidian/95 backdrop-blur-md border-t border-kabira/30 px-2 pt-2 mobile-bottom-bar">
     <div class="grid grid-cols-4 gap-1.5 max-w-md mx-auto">
-      <a href="tel:+919109195951" class="flex flex-col items-center justify-center min-h-[50px] rounded-xl text-ivory/90 active:bg-white/10">
-        <span class="text-base leading-none">📞</span>
-        <span class="text-[10px] font-semibold mt-1">Call</span>
-      </a>
       <a href="#services" class="flex flex-col items-center justify-center min-h-[50px] rounded-xl text-ivory/90 active:bg-white/10">
         <span class="text-base leading-none">✂️</span>
         <span class="text-[10px] font-semibold mt-1">Services</span>
       </a>
-      <a href="#booking" class="flex flex-col items-center justify-center min-h-[50px] rounded-xl bg-kabira text-obsidian font-bold shadow-gold active:scale-95 transition-transform">
+      <a href="tel:+919109195951" class="flex flex-col items-center justify-center min-h-[50px] rounded-xl text-ivory/90 active:bg-white/10">
+        <span class="text-base leading-none">📞</span>
+        <span class="text-[10px] font-semibold mt-1">Call</span>
+      </a>
+      <button type="button" onclick="openQuickBook()" class="flex flex-col items-center justify-center min-h-[50px] rounded-xl bg-kabira text-obsidian font-bold shadow-gold active:scale-95 transition-transform cursor-pointer">
         <span class="text-base leading-none">📅</span>
         <span class="text-[10px] font-extrabold mt-1">Book Now</span>
-      </a>
+      </button>
       <a href="https://wa.me/919109195951?text=Hello%20Kabira's%20Salon%20Bhopal!%20I'd%20like%20to%20book%20an%20appointment." target="_blank" rel="noopener noreferrer" class="flex flex-col items-center justify-center min-h-[50px] rounded-xl text-emerald-400 active:bg-white/10">
         <span class="text-base leading-none">💬</span>
         <span class="text-[10px] font-semibold mt-1">WhatsApp</span>
@@ -1005,33 +828,52 @@
     </div>
   </nav>
 
-  <!-- Desktop-Only Floating WhatsApp Button (Hidden on Mobile) -->
-  <a href="https://wa.me/919109195951?text=Hello%20Kabira's%20Salon%20Bhopal!" target="_blank" rel="noopener noreferrer" class="hidden md:inline-flex fixed bottom-6 right-6 z-40 items-center gap-2 px-5 py-3.5 rounded-full bg-emerald-600 text-white font-semibold text-sm shadow-xl hover:bg-emerald-700 hover:scale-105 transition-all">
+  <!-- Desktop Floating WhatsApp Button -->
+  <a href="https://wa.me/919109195951?text=Hello%20Kabira's%20Salon%20Bhopal!%20I'd%20like%20to%20book%20an%20appointment." target="_blank" rel="noopener noreferrer" class="hidden md:inline-flex fixed bottom-6 right-6 z-40 items-center gap-2 px-5 py-3.5 rounded-full bg-emerald-600 text-white font-semibold text-sm shadow-xl hover:bg-emerald-700 hover:scale-105 transition-all">
     <span>💬</span>
     <span>WhatsApp Us</span>
   </a>
 
   <!-- =========================================================
-       15. TOUCH-GESTURE LOOKBOOK LIGHTBOX MODAL
+       2-TAP QUICK BOOK MODAL (BOTTOM SHEET ON MOBILE / CENTERED ON DESKTOP)
+  ========================================================== -->
+  <div id="quickbook-modal" class="hidden fixed inset-0 z-50 flex items-end sm:items-center justify-center bg-obsidian/80 backdrop-blur-sm p-0 sm:p-4" role="dialog" aria-modal="true" aria-labelledby="qb-title">
+    <div id="quickbook-panel" class="w-full sm:max-w-xl bg-white rounded-t-[2rem] sm:rounded-[2rem] max-h-[92vh] overflow-y-auto shadow-2xl border border-obsidian/10 animate-fade-up">
+      <!-- Sticky Modal Header -->
+      <div class="sticky top-0 z-10 bg-white/95 backdrop-blur-md px-5 sm:px-7 py-4 border-b border-obsidian/10 flex items-center justify-between">
+        <div>
+          <p class="text-[10px] uppercase tracking-[0.22em] text-kabira-warm font-bold">Kabira's Salon Bhopal</p>
+          <h3 id="qb-title" class="font-serif text-xl sm:text-2xl font-semibold text-obsidian">Quick Appointment</h3>
+        </div>
+        <button type="button" id="quickbook-close" aria-label="Close Booking Modal" class="w-11 h-11 rounded-full bg-sand text-obsidian hover:bg-obsidian hover:text-kabira flex items-center justify-center text-lg font-bold transition-colors cursor-pointer">
+          &times;
+        </button>
+      </div>
+      <!-- Modal Body Mount -->
+      <div id="modal-booking-mount" class="p-5 sm:p-7" style="padding-bottom: max(1.5rem, env(safe-area-inset-bottom));">
+        <!-- Rendered cleanly by JS booking widget -->
+      </div>
+    </div>
+  </div>
+
+  <!-- =========================================================
+       TOUCH-SWIPE LOOKBOOK LIGHTBOX MODAL
   ========================================================== -->
   <div id="lightbox" class="hidden fixed inset-0 z-50 bg-obsidian/95 backdrop-blur-md flex flex-col justify-between" role="dialog" aria-modal="true">
-    <!-- Top Bar -->
     <div class="flex items-center justify-between px-4 py-3 border-b border-white/10">
       <div class="flex items-center gap-2.5">
         <span id="lb-counter" class="text-xs font-bold text-kabira bg-white/10 px-3 py-1 rounded-full">1 / 8</span>
         <span id="lb-cat" class="text-xs uppercase tracking-wider text-ivory/80 font-semibold"></span>
       </div>
-      <button id="lb-close" type="button" aria-label="Close Lightbox" class="w-12 h-12 rounded-full bg-white/10 text-white flex items-center justify-center text-xl hover:bg-kabira hover:text-obsidian cursor-pointer">✕</button>
+      <button id="lb-close" type="button" aria-label="Close Lightbox" class="w-12 h-12 rounded-full bg-white/10 text-white flex items-center justify-center text-xl hover:bg-kabira hover:text-obsidian cursor-pointer">&times;</button>
     </div>
 
-    <!-- Image Stage with Touch Swipe -->
     <div id="lb-stage" class="flex-1 relative flex items-center justify-center px-3 py-4 overflow-hidden select-none">
-      <button id="lb-prev" type="button" aria-label="Previous Image" class="absolute left-3 z-10 w-12 h-12 rounded-full bg-obsidian/75 border border-white/20 text-white flex items-center justify-center text-xl hover:bg-kabira hover:text-obsidian cursor-pointer">‹</button>
+      <button id="lb-prev" type="button" aria-label="Previous Image" class="absolute left-3 z-10 w-12 h-12 rounded-full bg-obsidian/75 border border-white/20 text-white flex items-center justify-center text-2xl hover:bg-kabira hover:text-obsidian cursor-pointer">&#8249;</button>
       <img id="lb-img" src="" alt="" class="max-h-[68vh] max-w-full rounded-2xl object-contain shadow-2xl" />
-      <button id="lb-next" type="button" aria-label="Next Image" class="absolute right-3 z-10 w-12 h-12 rounded-full bg-obsidian/75 border border-white/20 text-white flex items-center justify-center text-xl hover:bg-kabira hover:text-obsidian cursor-pointer">›</button>
+      <button id="lb-next" type="button" aria-label="Next Image" class="absolute right-3 z-10 w-12 h-12 rounded-full bg-obsidian/75 border border-white/20 text-white flex items-center justify-center text-2xl hover:bg-kabira hover:text-obsidian cursor-pointer">&#8250;</button>
     </div>
 
-    <!-- Sticky Bottom Caption & Book CTA -->
     <div class="p-4 bg-charcoal border-t border-white/10 flex flex-col sm:flex-row items-center justify-between gap-3" style="padding-bottom: max(1rem, env(safe-area-inset-bottom));">
       <div class="text-center sm:text-left">
         <p id="lb-caption" class="font-serif text-lg text-white"></p>
@@ -1044,132 +886,189 @@
   </div>
 
   <!-- =========================================================
-       JAVASCRIPT: MOBILE UX, FILTERS, SWIPE LIGHTBOX & BOOKING
+       JAVASCRIPT: EASY-TO-EDIT SERVICES, LIVE SEARCH, LIGHTBOX & BOOKING
   ========================================================== -->
   <script>
+    /* ===========================================================
+       EDITABLE SALON DATA — UPDATE SERVICES & PRICES HERE ANYTIME
+    =========================================================== */
+    const WHATSAPP_NUMBER = "919109195951";
+
     const SERVICES = [
-      { name: "Custom Haircut & Blow-Dry", price: "₹799", cat: "hair", catLabel: "Hair Care", duration: "45 mins", desc: "Tailored women's & men's haircut with luxury wash and signature styling." },
-      { name: "Global Colour & Balayage", price: "₹3,499", cat: "hair", catLabel: "Hair Care", duration: "120 mins", desc: "Ammonia-free global colour or dimensional balayage with Olaplex protection." },
-      { name: "Keratin / Hair Botox Smoothing", price: "₹4,999", cat: "hair", catLabel: "Hair Care", duration: "3 hrs", desc: "Frizz-free, glass-shine smoothing therapy for effortlessly manageable hair." },
-      { name: "Kérastase Nourishing Hair Spa", price: "₹1,499", cat: "hair", catLabel: "Hair Care", duration: "60 mins", desc: "Deep scalp hydration, steam infusion, and relaxing head massage." },
-      { name: "HD / Airbrush Bridal Makeup", price: "₹15,999", cat: "makeup", catLabel: "Makeup & Bridal", duration: "3.5 hrs", desc: "Bespoke bridal glam using MAC, Huda & Charlotte Tilbury with draping." },
-      { name: "Party & Engagement Makeup", price: "₹4,499", cat: "makeup", catLabel: "Makeup & Bridal", duration: "90 mins", desc: "Long-wear, camera-ready makeup and hairstyling for receptions & sangeet." },
-      { name: "Signature Hydra-Glow Facial", price: "₹2,499", cat: "skin", catLabel: "Skin & Facials", duration: "75 mins", desc: "Multi-step radiance facial with gentle exfoliation and hydrating serum mask." },
-      { name: "De-Tan & Botanical Cleanup", price: "₹1,199", cat: "skin", catLabel: "Skin & Facials", duration: "45 mins", desc: "Deep pore cleansing and targeted de-tan pack for refreshed, even skin." },
-      { name: "Luxury Spa Manicure & Pedicure", price: "₹1,599", cat: "nails", catLabel: "Nails", duration: "75 mins", desc: "Cuticle care, botanical scrub, relaxing massage, and high-gloss gel polish." },
-      { name: "Gel Nail Extensions & Art", price: "₹1,999", cat: "nails", catLabel: "Nails", duration: "90 mins", desc: "Durable gel extensions with minimalist French tips or bridal chrome art." }
+      // --- Hair Care ---
+      { category: "Hair Care", name: "Women's Designer Haircut & Blow-Dry", price: "₹850", duration: "45 mins", desc: "Consultation-led precision haircut with luxury wash and signature blow-dry." },
+      { category: "Hair Care", name: "Men's Precision Haircut & Styling", price: "₹450", duration: "35 mins", desc: "Tailored haircut with invigorating scalp wash and modern finish." },
+      { category: "Hair Care", name: "Signature Gloss Blow-Dry", price: "₹650", duration: "35 mins", desc: "Bouncy, long-lasting salon blow-dry for effortless everyday elegance." },
+      { category: "Hair Care", name: "Editorial Updo & Occasion Hairstyling", price: "₹1,499", duration: "60 mins", desc: "Sculpted buns, Hollywood waves, or floral-ready wedding hairstyles." },
+      { category: "Hair Care", name: "Kérastase Nourishing Hair Spa", price: "₹1,699", duration: "60 mins", desc: "Deep hydration ritual with steam infusion and relaxing head massage." },
+
+      // --- Color & Treatments ---
+      { category: "Color & Treatments", name: "Global Hair Colour (Ammonia-Free)", price: "₹3,499", duration: "120 mins", desc: "Rich, dimensional colour with high-gloss conditioning seal." },
+      { category: "Color & Treatments", name: "Balayage & Babylights", price: "₹5,499", duration: "180 mins", desc: "Hand-painted sun-kissed highlights customized to your skin tone." },
+      { category: "Color & Treatments", name: "Root Touch-Up (Inoa / Majirel)", price: "₹1,499", duration: "60 mins", desc: "Seamless grey coverage and root refresh with gentle salon formulas." },
+      { category: "Color & Treatments", name: "Keratin Smoothing Therapy", price: "₹4,999", duration: "180 mins", desc: "Frizz-free, glass-shine smoothing for effortlessly manageable hair." },
+      { category: "Color & Treatments", name: "Hair Botox & Olaplex Bond Repair", price: "₹5,499", duration: "150 mins", desc: "Intensive restorative therapy to rebuild strength, softness, and shine." },
+
+      // --- Makeup & Bridal ---
+      { category: "Makeup & Bridal", name: "HD Bridal Makeup & Draping", price: "₹15,999", duration: "3.5 hrs", desc: "Camera-ready HD bridal artistry with luxury hairstyling and draping." },
+      { category: "Makeup & Bridal", name: "Airbrush Bridal Makeup", price: "₹19,999", duration: "3.5 hrs", desc: "Weightless, waterproof airbrush finish using MAC, Huda & Charlotte Tilbury." },
+      { category: "Makeup & Bridal", name: "Engagement / Sangeet Glam", price: "₹6,499", duration: "120 mins", desc: "Bespoke soft-glam or statement makeup with tailored hairstyling." },
+      { category: "Makeup & Bridal", name: "Party & Reception Makeup", price: "₹4,499", duration: "90 mins", desc: "Long-wear occasion makeup with lashes, styling, and outfit draping." },
+      { category: "Makeup & Bridal", name: "Bridal Consultation & Trial", price: "₹2,500", duration: "75 mins", desc: "One-on-one session with our senior bridal artist to finalize your look." },
+
+      // --- Skin & Facials ---
+      { category: "Skin & Facials", name: "Signature Hydra-Glow Facial", price: "₹2,499", duration: "75 mins", desc: "Multi-step radiance facial with gentle exfoliation and hydrating serum mask." },
+      { category: "Skin & Facials", name: "O3+ Bridal Radiance Facial", price: "₹2,999", duration: "75 mins", desc: "Brightening luxury facial formulated for luminous pre-event skin." },
+      { category: "Skin & Facials", name: "Anti-Aging Collagen Therapy", price: "₹3,299", duration: "75 mins", desc: "Firming peptide and collagen infusion to restore youthful elasticity." },
+      { category: "Skin & Facials", name: "Botanical De-Tan & Cleanup", price: "₹1,199", duration: "45 mins", desc: "Deep pore cleansing and targeted de-tan pack for refreshed, even skin." },
+      { category: "Skin & Facials", name: "Full Body Polishing Ritual", price: "₹3,499", duration: "90 mins", desc: "Gentle full-body exfoliation and nourishing butter wrap for silky skin." },
+
+      // --- Nails & Grooming ---
+      { category: "Nails & Grooming", name: "Gel Nail Extensions & Custom Art", price: "₹2,199", duration: "90 mins", desc: "Durable gel extensions with French tips, chrome, or minimalist bridal art." },
+      { category: "Nails & Grooming", name: "Gel Polish Manicure", price: "₹999", duration: "45 mins", desc: "Precision cuticle care and chip-resistant high-gloss gel colour." },
+      { category: "Nails & Grooming", name: "Luxury Spa Manicure & Pedicure", price: "₹1,699", duration: "75 mins", desc: "Botanical soak, scrub, relaxing massage, and flawless nail finishing." },
+      { category: "Nails & Grooming", name: "Beard Sculpting & Hot Towel Ritual", price: "₹349", duration: "25 mins", desc: "Sharp beard shaping, razor detailing, hot towel, and soothing balm." }
     ];
 
-    const PACKAGES = [
-      "Royal Bridal Package (₹18,500)",
-      "Pre-Bridal Glow (₹11,999)",
-      "Party Glam (₹4,999)",
-      "Hair Spa & Style Refresh (₹2,499)",
-      "Bridal Trial & Consultation (₹2,500)"
+    const SIGNATURE_EXPERIENCES = [
+      "Royal Bridal Couture (₹18,500)",
+      "Pre-Bridal Radiance Ritual (₹12,500)",
+      "Signature Hair Revival (₹2,800)",
+      "Occasion Glam Experience (₹5,200)"
     ];
 
     const GALLERY = [
-      { cat: "bridal", label: "Bridal", caption: "Soft-Glam Airbrush Bridal Look", service: "HD / Airbrush Bridal Makeup (₹15,999)", img: "https://images.unsplash.com/photo-1522337360788-8b13dee7a37e?auto=format&fit=crop&w=800&q=80" },
-      { cat: "hair", label: "Hair", caption: "Caramel Balayage & Soft Waves", service: "Global Colour & Balayage (₹3,499)", img: "https://images.unsplash.com/photo-1562322140-8baeececf3df?auto=format&fit=crop&w=800&q=80" },
-      { cat: "nails", label: "Nails", caption: "Champagne Chrome Extensions", service: "Gel Nail Extensions & Art (₹1,999)", img: "https://images.unsplash.com/photo-1604654894610-df63bc536371?auto=format&fit=crop&w=800&q=80" },
-      { cat: "studio", label: "Studio", caption: "Luxury Styling Suites, Bhopal", service: "Custom Haircut & Blow-Dry (₹799)", img: "https://images.unsplash.com/photo-1521590832167-7bcbfaa6381f?auto=format&fit=crop&w=800&q=80" },
-      { cat: "bridal", label: "Bridal", caption: "Sangeet Dewy Glam & Updo", service: "Party & Engagement Makeup (₹4,499)", img: "https://images.unsplash.com/photo-1487412947147-5cebf100ffc2?auto=format&fit=crop&w=800&q=80" },
-      { cat: "hair", label: "Hair", caption: "Glass-Shine Keratin Smoothing", service: "Keratin / Hair Botox Smoothing (₹4,999)", img: "https://images.unsplash.com/photo-1519699047748-de8e457a634e?auto=format&fit=crop&w=800&q=80" },
-      { cat: "nails", label: "Nails", caption: "Minimalist Bridal French Tips", service: "Luxury Spa Manicure & Pedicure (₹1,599)", img: "https://images.unsplash.com/photo-1519014816548-bf5fe059798b?auto=format&fit=crop&w=800&q=80" },
+      { cat: "bridal", label: "Bridal", caption: "Soft-Glam Airbrush Bridal Look", service: "Airbrush Bridal Makeup (₹19,999)", img: "https://images.unsplash.com/photo-1522337360788-8b13dee7a37e?auto=format&fit=crop&w=800&q=80" },
+      { cat: "hair", label: "Hair", caption: "Caramel Balayage & Soft Waves", service: "Balayage & Babylights (₹5,499)", img: "https://images.unsplash.com/photo-1562322140-8baeececf3df?auto=format&fit=crop&w=800&q=80" },
+      { cat: "nails", label: "Nails", caption: "Champagne Chrome Extensions", service: "Gel Nail Extensions & Custom Art (₹2,199)", img: "https://images.unsplash.com/photo-1604654894610-df63bc536371?auto=format&fit=crop&w=800&q=80" },
+      { cat: "studio", label: "Studio", caption: "Luxury Styling Suites, Bhopal", service: "Women's Designer Haircut & Blow-Dry (₹850)", img: "https://images.unsplash.com/photo-1521590832167-7bcbfaa6381f?auto=format&fit=crop&w=800&q=80" },
+      { cat: "bridal", label: "Bridal", caption: "Sangeet Dewy Glam & Updo", service: "Engagement / Sangeet Glam (₹6,499)", img: "https://images.unsplash.com/photo-1487412947147-5cebf100ffc2?auto=format&fit=crop&w=800&q=80" },
+      { cat: "hair", label: "Hair", caption: "Glass-Shine Keratin Smoothing", service: "Keratin Smoothing Therapy (₹4,999)", img: "https://images.unsplash.com/photo-1519699047748-de8e457a634e?auto=format&fit=crop&w=800&q=80" },
+      { cat: "nails", label: "Nails", caption: "Minimalist Bridal French Tips", service: "Luxury Spa Manicure & Pedicure (₹1,699)", img: "https://images.unsplash.com/photo-1519014816548-bf5fe059798b?auto=format&fit=crop&w=800&q=80" },
       { cat: "studio", label: "Studio", caption: "Private Facial & Skin Sanctuary", service: "Signature Hydra-Glow Facial (₹2,499)", img: "https://images.unsplash.com/photo-1570172619644-dfd03ed5d881?auto=format&fit=crop&w=800&q=80" }
     ];
 
-    const FAQS = [
-      { q: "Do you offer bridal makeup trials before the wedding?", a: "Yes! We offer dedicated Bridal Trials & Consultations at both our Chinar Fortune City and Katara Hills studios so you can finalize your exact look in advance." },
-      { q: "How early should I book for bridal or weekend slots?", a: "For bridal dates, we recommend booking 4–8 weeks in advance. For weekend salon visits, booking 1–2 days ahead ensures your preferred stylist and time slot." },
-      { q: "Do you provide home or venue bridal services in Bhopal?", a: "Yes, our senior bridal team travels to wedding venues and hotels across Bhopal for bridal makeup, hairstyling, and lehenga draping." },
-      { q: "Which hair and makeup brands do you use?", a: "We use 100% authentic international brands including MAC, Huda Beauty, Charlotte Tilbury, NARS, Olaplex, Kérastase, and L'Oréal Professionnel." },
-      { q: "What are your timings and is parking available?", a: "Both our Chinar Fortune City (Opp. Ashima Mall) and Katara Hills (Pebble Bay) studios are open all 7 days from 11:00 AM to 8:30 PM with convenient parking." }
-    ];
+    const TIME_SLOTS = ["11:00 AM", "12:30 PM", "2:00 PM", "3:30 PM", "5:00 PM", "6:30 PM", "7:30 PM"];
 
-    const TIME_SLOTS = ["11:00 AM", "12:00 PM", "01:00 PM", "02:00 PM", "03:00 PM", "04:00 PM", "05:00 PM", "06:00 PM", "07:00 PM", "08:00 PM", "08:30 PM"];
-
-    // --- 1. MOBILE DRAWER ---
+    /* ===========================================================
+       1. MOBILE SLIDE-OVER DRAWER
+    =========================================================== */
     const drawer = document.getElementById("mobile-drawer");
-    const backdrop = document.getElementById("drawer-backdrop");
+    const drawerBackdrop = document.getElementById("drawer-backdrop");
+
     function openDrawer() {
-      backdrop.classList.remove("hidden");
+      drawerBackdrop.classList.remove("hidden");
       requestAnimationFrame(() => {
-        backdrop.classList.remove("opacity-0");
+        drawerBackdrop.classList.remove("opacity-0");
         drawer.classList.remove("translate-x-full");
       });
       document.body.style.overflow = "hidden";
     }
     function closeDrawer() {
-      backdrop.classList.add("opacity-0");
+      drawerBackdrop.classList.add("opacity-0");
       drawer.classList.add("translate-x-full");
-      setTimeout(() => backdrop.classList.add("hidden"), 280);
+      setTimeout(() => drawerBackdrop.classList.add("hidden"), 280);
       document.body.style.overflow = "";
     }
     document.getElementById("drawer-open-btn").addEventListener("click", openDrawer);
     document.getElementById("drawer-close-btn").addEventListener("click", closeDrawer);
-    backdrop.addEventListener("click", closeDrawer);
-    document.querySelectorAll(".drawer-link").forEach(a => a.addEventListener("click", closeDrawer));
+    drawerBackdrop.addEventListener("click", closeDrawer);
+    document.querySelectorAll(".drawer-link").forEach(el => el.addEventListener("click", closeDrawer));
 
-    // --- 2. SERVICES & DROPDOWN ---
+    /* ===========================================================
+       2. LIVE SERVICE SEARCH & CATEGORY FILTERING
+    =========================================================== */
     const servicesGrid = document.getElementById("services-grid");
-    const serviceSelect = document.getElementById("service-select");
-    const servicePill = document.getElementById("selected-service-pill");
+    const servicesEmpty = document.getElementById("services-empty");
+    const serviceCount = document.getElementById("service-count");
+    const searchInput = document.getElementById("service-search");
+    const searchClearBtn = document.getElementById("search-clear-btn");
 
-    function populateDropdown() {
-      const g1 = document.createElement("optgroup");
-      g1.label = "Signature Packages & Bridal";
-      PACKAGES.forEach(p => { const o = document.createElement("option"); o.value = p; o.textContent = p; g1.appendChild(o); });
-      serviceSelect.appendChild(g1);
+    let activeCategory = "all";
+    let searchQuery = "";
 
-      const g2 = document.createElement("optgroup");
-      g2.label = "Individual Salon Services";
-      SERVICES.forEach(s => { const l = `${s.name} (${s.price})`; const o = document.createElement("option"); o.value = l; o.textContent = l; g2.appendChild(o); });
-      serviceSelect.appendChild(g2);
-    }
+    function renderServices() {
+      const q = searchQuery.trim().toLowerCase();
+      const filtered = SERVICES.filter(s => {
+        const matchesCat = activeCategory === "all" || s.category === activeCategory;
+        const matchesQuery = !q ||
+          s.name.toLowerCase().includes(q) ||
+          s.desc.toLowerCase().includes(q) ||
+          s.category.toLowerCase().includes(q);
+        return matchesCat && matchesQuery;
+      });
 
-    function updateServicePill() {
-      if (serviceSelect.value) {
-        servicePill.textContent = "Selected ✓";
-        servicePill.classList.remove("hidden");
-      } else {
-        servicePill.classList.add("hidden");
+      serviceCount.textContent = `Showing ${filtered.length} ${filtered.length === 1 ? "service" : "services"}`;
+
+      if (filtered.length === 0) {
+        servicesGrid.innerHTML = "";
+        servicesEmpty.classList.remove("hidden");
+        return;
       }
-    }
-    serviceSelect.addEventListener("change", updateServicePill);
 
-    function renderServices(cat = "all") {
-      const list = cat === "all" ? SERVICES : SERVICES.filter(s => s.cat === cat);
-      servicesGrid.innerHTML = list.map(s => {
+      servicesEmpty.classList.add("hidden");
+      servicesGrid.innerHTML = filtered.map(s => {
         const label = `${s.name} (${s.price})`;
         return `
-          <div class="bg-white rounded-3xl p-5 sm:p-6 border border-obsidian/10 shadow-soft flex flex-col justify-between animate-fade-up">
+          <div class="bg-white rounded-3xl p-5 sm:p-6 border border-obsidian/10 shadow-soft flex flex-col justify-between animate-fade-up hover:border-kabira/60 transition-colors">
             <div>
               <div class="flex items-center justify-between gap-2 mb-2.5">
-                <span class="text-[11px] font-bold uppercase tracking-wider text-kabira-warm bg-sand px-3 py-1 rounded-full">${s.catLabel}</span>
+                <span class="text-[11px] font-bold uppercase tracking-wider text-kabira-warm bg-sand px-3 py-1 rounded-full">${s.category}</span>
                 <span class="font-serif text-xl font-bold text-obsidian">${s.price}</span>
               </div>
-              <h3 class="font-serif text-lg sm:text-xl font-semibold text-obsidian">${s.name}</h3>
+              <h3 class="font-serif text-lg sm:text-xl font-semibold text-obsidian leading-snug">${s.name}</h3>
               <p class="text-xs text-muted mt-1 mb-2.5">🕒 ${s.duration}</p>
               <p class="text-sm text-muted leading-relaxed mb-5">${s.desc}</p>
             </div>
-            <button type="button" onclick="selectAndBook('${label.replace(/'/g, "\\'")}')" class="w-full min-h-[46px] rounded-full bg-sand text-obsidian font-bold text-xs sm:text-sm hover:bg-obsidian hover:text-kabira active:scale-95 transition-all cursor-pointer">
-              Book Now &rarr;
+            <button
+              type="button"
+              onclick="openQuickBook('${label.replace(/'/g, "\\'")}')"
+              class="w-full min-h-[46px] rounded-full bg-sand text-obsidian font-bold text-xs sm:text-sm hover:bg-obsidian hover:text-kabira active:scale-95 transition-all cursor-pointer"
+            >
+              Book &rarr;
             </button>
           </div>
         `;
       }).join("");
     }
 
+    searchInput.addEventListener("input", e => {
+      searchQuery = e.target.value;
+      searchClearBtn.classList.toggle("hidden", searchQuery.length === 0);
+      renderServices();
+    });
+
+    function resetSearch() {
+      searchQuery = "";
+      searchInput.value = "";
+      searchClearBtn.classList.add("hidden");
+      activeCategory = "all";
+      document.querySelectorAll(".service-tab").forEach(b => b.classList.toggle("active", b.dataset.cat === "all"));
+      renderServices();
+    }
+
+    searchClearBtn.addEventListener("click", () => {
+      searchQuery = "";
+      searchInput.value = "";
+      searchClearBtn.classList.add("hidden");
+      renderServices();
+      searchInput.focus();
+    });
+
+    document.getElementById("reset-search-btn").addEventListener("click", resetSearch);
+
     document.querySelectorAll(".service-tab").forEach(btn => {
       btn.addEventListener("click", () => {
         document.querySelectorAll(".service-tab").forEach(b => b.classList.remove("active"));
         btn.classList.add("active");
-        renderServices(btn.dataset.cat);
+        activeCategory = btn.dataset.cat;
+        renderServices();
       });
     });
 
-    // --- 3. GALLERY & TOUCH-SWIPE LIGHTBOX ---
+    /* ===========================================================
+       3. LOOKBOOK GALLERY & TOUCH-SWIPE LIGHTBOX
+    =========================================================== */
     const galleryGrid = document.getElementById("gallery-grid");
     const lightbox = document.getElementById("lightbox");
     const lbImg = document.getElementById("lb-img");
@@ -1179,7 +1078,7 @@
     const lbBookBtn = document.getElementById("lb-book-btn");
 
     let activeGallery = [...GALLERY];
-    let currentIdx = 0;
+    let currentSlide = 0;
 
     function renderGallery(filter = "all") {
       activeGallery = filter === "all" ? [...GALLERY] : GALLERY.filter(i => i.cat === filter);
@@ -1196,18 +1095,21 @@
     }
 
     function updateLightbox() {
-      const item = activeGallery[currentIdx];
+      const item = activeGallery[currentSlide];
       if (!item) return;
       lbImg.src = item.img;
       lbImg.alt = item.caption;
-      lbCounter.textContent = `${currentIdx + 1} / ${activeGallery.length}`;
+      lbCounter.textContent = `${currentSlide + 1} / ${activeGallery.length}`;
       lbCat.textContent = item.label;
       lbCaption.textContent = item.caption;
-      lbBookBtn.onclick = () => { closeLightbox(); selectAndBook(item.service); };
+      lbBookBtn.onclick = () => {
+        closeLightbox();
+        openQuickBook(item.service);
+      };
     }
 
     function openLightbox(idx) {
-      currentIdx = idx;
+      currentSlide = idx;
       updateLightbox();
       lightbox.classList.remove("hidden");
       document.body.style.overflow = "hidden";
@@ -1216,28 +1118,21 @@
       lightbox.classList.add("hidden");
       document.body.style.overflow = "";
     }
-    function nextSlide() { currentIdx = (currentIdx + 1) % activeGallery.length; updateLightbox(); }
-    function prevSlide() { currentIdx = (currentIdx - 1 + activeGallery.length) % activeGallery.length; updateLightbox(); }
+    function nextSlide() { currentSlide = (currentSlide + 1) % activeGallery.length; updateLightbox(); }
+    function prevSlide() { currentSlide = (currentSlide - 1 + activeGallery.length) % activeGallery.length; updateLightbox(); }
 
     document.getElementById("lb-close").addEventListener("click", closeLightbox);
     document.getElementById("lb-next").addEventListener("click", nextSlide);
     document.getElementById("lb-prev").addEventListener("click", prevSlide);
 
-    // Touch Swipe Support in Lightbox
-    let touchStartX = 0;
+    // Touch-Swipe Gestures in Lightbox
+    let swipeStartX = 0;
     const lbStage = document.getElementById("lb-stage");
-    lbStage.addEventListener("touchstart", e => { touchStartX = e.changedTouches[0].screenX; }, { passive: true });
+    lbStage.addEventListener("touchstart", e => { swipeStartX = e.changedTouches[0].screenX; }, { passive: true });
     lbStage.addEventListener("touchend", e => {
-      const diff = e.changedTouches[0].screenX - touchStartX;
+      const diff = e.changedTouches[0].screenX - swipeStartX;
       if (Math.abs(diff) > 45) { diff < 0 ? nextSlide() : prevSlide(); }
     }, { passive: true });
-
-    document.addEventListener("keydown", e => {
-      if (lightbox.classList.contains("hidden")) return;
-      if (e.key === "Escape") closeLightbox();
-      if (e.key === "ArrowRight") nextSlide();
-      if (e.key === "ArrowLeft") prevSlide();
-    });
 
     document.querySelectorAll(".gallery-tab").forEach(btn => {
       btn.addEventListener("click", () => {
@@ -1247,150 +1142,288 @@
       });
     });
 
-    // --- 4. BOOKING FORM (BRANCH CARDS, QUICK DATES, SLOTS, VALIDATION) ---
-    const bookingForm = document.getElementById("booking-form");
-    const confCard = document.getElementById("booking-confirmation");
-    const selectedBranchInput = document.getElementById("selected-branch");
-    const selectedTimeInput = document.getElementById("selected-time");
-    const dateInput = document.getElementById("booking-date");
-    const formError = document.getElementById("form-error");
-    const formErrorText = document.getElementById("form-error-text");
-
+    /* ===========================================================
+       4. REUSABLE BOOKING WIDGET (QUICK BOOK MODAL + ON-PAGE SECTION)
+    =========================================================== */
     function formatISO(d) {
       return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}-${String(d.getDate()).padStart(2, "0")}`;
     }
-    const today = new Date();
-    const tomorrow = new Date(today); tomorrow.setDate(today.getDate() + 1);
-    const todayStr = formatISO(today);
-    const tomorrowStr = formatISO(tomorrow);
-    dateInput.min = todayStr;
-    dateInput.value = todayStr;
+    const todayDate = new Date();
+    const tomorrowDate = new Date(todayDate);
+    tomorrowDate.setDate(todayDate.getDate() + 1);
+    const TODAY_ISO = formatISO(todayDate);
+    const TOMORROW_ISO = formatISO(tomorrowDate);
 
-    const dateChips = [
-      document.getElementById("date-today-btn"),
-      document.getElementById("date-tomorrow-btn"),
-      document.getElementById("date-custom-btn")
-    ];
-    function setActiveDateChip(idx) {
-      dateChips.forEach((c, i) => c.classList.toggle("active", i === idx));
-    }
-    dateChips[0].addEventListener("click", () => { dateInput.value = todayStr; setActiveDateChip(0); });
-    dateChips[1].addEventListener("click", () => { dateInput.value = tomorrowStr; setActiveDateChip(1); });
-    dateChips[2].addEventListener("click", () => { setActiveDateChip(2); dateInput.focus(); if (dateInput.showPicker) dateInput.showPicker(); });
-    dateInput.addEventListener("change", () => {
-      if (dateInput.value === todayStr) setActiveDateChip(0);
-      else if (dateInput.value === tomorrowStr) setActiveDateChip(1);
-      else setActiveDateChip(2);
-    });
+    function buildServiceOptionsHTML() {
+      let html = `<option value="">-- Select a Service or Experience --</option>`;
+      html += `<optgroup label="Signature Rituals & Experiences">`;
+      SIGNATURE_EXPERIENCES.forEach(exp => { html += `<option value="${exp}">${exp}</option>`; });
+      html += `</optgroup>`;
 
-    document.querySelectorAll(".branch-card").forEach(card => {
-      card.addEventListener("click", () => {
-        document.querySelectorAll(".branch-card").forEach(c => c.classList.remove("active"));
-        card.classList.add("active");
-        selectedBranchInput.value = card.dataset.branch;
+      const cats = [...new Set(SERVICES.map(s => s.category))];
+      cats.forEach(cat => {
+        html += `<optgroup label="${cat}">`;
+        SERVICES.filter(s => s.category === cat).forEach(s => {
+          const val = `${s.name} (${s.price})`;
+          html += `<option value="${val}">${val}</option>`;
+        });
+        html += `</optgroup>`;
       });
-    });
-
-    document.getElementById("time-slots").innerHTML = TIME_SLOTS.map(slot => `
-      <button type="button" data-slot="${slot}" class="slot-chip min-h-[48px] rounded-xl border border-obsidian/15 bg-sand/50 text-xs font-semibold text-obsidian hover:border-kabira transition-all cursor-pointer">${slot}</button>
-    `).join("");
-
-    document.querySelectorAll(".slot-chip").forEach(btn => {
-      btn.addEventListener("click", () => {
-        document.querySelectorAll(".slot-chip").forEach(b => b.classList.remove("active"));
-        btn.classList.add("active");
-        selectedTimeInput.value = btn.dataset.slot;
-      });
-    });
-
-    function selectAndBook(label) {
-      confCard.classList.add("hidden");
-      bookingForm.classList.remove("hidden");
-      serviceSelect.value = label;
-      updateServicePill();
-      document.getElementById("booking").scrollIntoView({ behavior: "smooth" });
+      return html;
     }
 
-    function showFormError(msg) {
-      formErrorText.textContent = msg;
-      formError.classList.remove("hidden");
-      formError.scrollIntoView({ behavior: "smooth", block: "center" });
-    }
+    function createBookingWidget(mountId) {
+      const root = document.getElementById(mountId);
+      const p = mountId; // unique prefix
 
-    bookingForm.addEventListener("submit", e => {
-      e.preventDefault();
-      formError.classList.add("hidden");
+      root.innerHTML = `
+        <form id="${p}-form" class="space-y-5" novalidate>
+          <div id="${p}-error" class="hidden p-3.5 rounded-2xl bg-red-50 border border-red-200 text-red-800 text-sm font-medium flex items-center gap-2">
+            <span>⚠️</span>
+            <span id="${p}-error-text">Please complete all required fields.</span>
+          </div>
 
-      const branch = selectedBranchInput.value;
-      const service = serviceSelect.value;
-      const dateVal = dateInput.value;
-      const timeVal = selectedTimeInput.value;
-      const name = document.getElementById("client-name").value.trim();
-      const phone = document.getElementById("client-phone").value.trim();
+          <!-- Branch Selector -->
+          <div>
+            <label class="block text-xs font-bold uppercase tracking-wider text-obsidian/80 mb-2">1. Select Bhopal Branch *</label>
+            <input type="hidden" id="${p}-branch" value="Chinar Fortune City" />
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+              <button type="button" data-branch="Chinar Fortune City" class="${p}-branch-btn branch-opt active text-left p-3.5 rounded-2xl border-2 border-obsidian/15 transition-all cursor-pointer min-h-[62px]">
+                <p class="font-bold text-sm text-obsidian">Chinar Fortune City</p>
+                <p class="text-[11px] text-muted mt-0.5">Opp. Ashima Mall, Hoshangabad Rd</p>
+              </button>
+              <button type="button" data-branch="Katara Hills / Bagmugaliya" class="${p}-branch-btn branch-opt text-left p-3.5 rounded-2xl border-2 border-obsidian/15 transition-all cursor-pointer min-h-[62px]">
+                <p class="font-bold text-sm text-obsidian">Katara Hills / Bagmugaliya</p>
+                <p class="text-[11px] text-muted mt-0.5">Pebble Bay, Phase 2, Katara</p>
+              </button>
+            </div>
+          </div>
 
-      if (!service) return showFormError("Please select a service or package.");
-      if (!dateVal) return showFormError("Please choose your preferred date.");
-      if (!timeVal) return showFormError("Please tap a preferred time slot.");
-      if (name.length < 2) return showFormError("Please enter your full name.");
-      if (phone.replace(/\D/g, "").length < 10) return showFormError("Please enter a valid 10-digit phone number.");
+          <!-- Service Selector -->
+          <div>
+            <label for="${p}-service" class="block text-xs font-bold uppercase tracking-wider text-obsidian/80 mb-2">2. Service or Ritual *</label>
+            <select id="${p}-service" required class="w-full min-h-[50px] px-4 rounded-2xl bg-sand/60 border border-obsidian/15 text-obsidian focus:outline-none focus:border-kabira focus:ring-2 focus:ring-kabira/30">
+              ${buildServiceOptionsHTML()}
+            </select>
+          </div>
 
-      const ref = "KBR-" + Math.floor(100000 + Math.random() * 900000);
-      const niceDate = new Date(dateVal + "T00:00:00").toLocaleDateString("en-IN", { weekday: "short", day: "numeric", month: "short", year: "numeric" });
+          <!-- Date Selector -->
+          <div>
+            <label for="${p}-date" class="block text-xs font-bold uppercase tracking-wider text-obsidian/80 mb-2">3. Preferred Date *</label>
+            <div class="grid grid-cols-3 gap-2 mb-2.5">
+              <button type="button" data-d="today" class="${p}-date-btn date-opt active min-h-[42px] rounded-xl border border-obsidian/15 bg-sand/50 text-xs font-semibold cursor-pointer">Today</button>
+              <button type="button" data-d="tomorrow" class="${p}-date-btn date-opt min-h-[42px] rounded-xl border border-obsidian/15 bg-sand/50 text-xs font-semibold cursor-pointer">Tomorrow</button>
+              <button type="button" data-d="custom" class="${p}-date-btn date-opt min-h-[42px] rounded-xl border border-obsidian/15 bg-sand/50 text-xs font-semibold cursor-pointer">Pick Date</button>
+            </div>
+            <input type="date" id="${p}-date" min="${TODAY_ISO}" value="${TODAY_ISO}" required class="w-full min-h-[50px] px-4 rounded-2xl bg-sand/60 border border-obsidian/15 text-obsidian focus:outline-none focus:border-kabira focus:ring-2 focus:ring-kabira/30" />
+          </div>
 
-      document.getElementById("conf-ref").textContent = ref;
-      document.getElementById("conf-name").textContent = `${name} (${phone})`;
-      document.getElementById("conf-service").textContent = service;
-      document.getElementById("conf-datetime").textContent = `${niceDate}, ${timeVal}`;
-      document.getElementById("conf-branch").textContent = branch;
+          <!-- Time Slot Chips -->
+          <div>
+            <label class="block text-xs font-bold uppercase tracking-wider text-obsidian/80 mb-2">4. Preferred Time Slot *</label>
+            <input type="hidden" id="${p}-time" value="" />
+            <div class="grid grid-cols-3 sm:grid-cols-4 gap-2">
+              ${TIME_SLOTS.map(slot => `
+                <button type="button" data-slot="${slot}" class="${p}-slot-btn slot-opt min-h-[44px] rounded-xl border border-obsidian/15 bg-sand/50 text-xs font-semibold text-obsidian hover:border-kabira transition-all cursor-pointer">${slot}</button>
+              `).join("")}
+            </div>
+          </div>
 
-      const waText = encodeURIComponent(
-        `Hello Kabira's Salon Bhopal! I'd like to confirm my appointment:\n\nRef: ${ref}\nName: ${name}\nPhone: ${phone}\nBranch: ${branch}\nService: ${service}\nDate & Time: ${niceDate} at ${timeVal}`
-      );
-      document.getElementById("wa-confirm-btn").href = `https://wa.me/919109195951?text=${waText}`;
+          <!-- Client Name & Phone -->
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
+            <div>
+              <label for="${p}-name" class="block text-xs font-bold uppercase tracking-wider text-obsidian/80 mb-1.5">Your Name *</label>
+              <input type="text" id="${p}-name" autocomplete="name" placeholder="e.g., Aditi Verma" required class="w-full min-h-[50px] px-4 rounded-2xl bg-sand/60 border border-obsidian/15 text-obsidian placeholder:text-muted/60 focus:outline-none focus:border-kabira focus:ring-2 focus:ring-kabira/30" />
+            </div>
+            <div>
+              <label for="${p}-phone" class="block text-xs font-bold uppercase tracking-wider text-obsidian/80 mb-1.5">Phone / WhatsApp *</label>
+              <input type="tel" id="${p}-phone" inputmode="numeric" autocomplete="tel" placeholder="e.g., 9876543210" required class="w-full min-h-[50px] px-4 rounded-2xl bg-sand/60 border border-obsidian/15 text-obsidian placeholder:text-muted/60 focus:outline-none focus:border-kabira focus:ring-2 focus:ring-kabira/30" />
+            </div>
+          </div>
 
-      bookingForm.classList.add("hidden");
-      confCard.classList.remove("hidden");
-      confCard.scrollIntoView({ behavior: "smooth", block: "center" });
-    });
+          <button type="submit" class="w-full min-h-[54px] rounded-full bg-obsidian text-kabira font-bold text-sm sm:text-base tracking-wide hover:bg-kabira hover:text-obsidian active:scale-[0.98] transition-all shadow-soft cursor-pointer">
+            Confirm Appointment on WhatsApp &rarr;
+          </button>
+        </form>
 
-    document.getElementById("book-again-btn").addEventListener("click", () => {
-      bookingForm.reset();
-      dateInput.value = todayStr;
-      setActiveDateChip(0);
-      selectedTimeInput.value = "";
-      document.querySelectorAll(".slot-chip").forEach(b => b.classList.remove("active"));
-      updateServicePill();
-      confCard.classList.add("hidden");
-      bookingForm.classList.remove("hidden");
-    });
+        <!-- Instant Confirmation Summary Card -->
+        <div id="${p}-confirm" class="hidden animate-fade-up text-center py-2">
+          <div class="w-14 h-14 rounded-full bg-emerald-100 text-emerald-700 flex items-center justify-center mx-auto mb-3 text-2xl font-bold">✓</div>
+          <span class="text-xs uppercase tracking-[0.22em] text-kabira-warm font-bold">Reservation Ready</span>
+          <h4 class="font-serif text-2xl font-semibold text-obsidian mt-1">We Look Forward to Welcoming You</h4>
+          <p class="text-xs text-muted mt-1">Reference: <strong id="${p}-ref" class="text-obsidian"></strong></p>
 
-    // --- 5. FAQ ACCORDION ---
-    document.getElementById("faq-list").innerHTML = FAQS.map((f, i) => `
-      <div class="faq-item bg-white rounded-2xl border border-obsidian/10 overflow-hidden ${i === 0 ? 'open' : ''}">
-        <button type="button" class="faq-toggle w-full min-h-[58px] px-5 py-4 text-left flex items-center justify-between gap-3 cursor-pointer">
-          <span class="font-serif text-base sm:text-lg font-semibold text-obsidian">${f.q}</span>
-          <span class="faq-chevron text-kabira-warm font-bold transition-transform duration-300 shrink-0">⌄</span>
-        </button>
-        <div class="faq-body">
-          <div class="faq-inner px-5 pb-4 text-sm text-muted leading-relaxed">${f.a}</div>
+          <div class="mt-5 bg-sand/70 rounded-2xl p-4 border border-kabira/35 text-left space-y-2 text-sm">
+            <div class="flex justify-between gap-3 border-b border-obsidian/10 pb-2"><span class="text-muted">Client</span><span id="${p}-c-name" class="font-bold text-obsidian text-right"></span></div>
+            <div class="flex justify-between gap-3 border-b border-obsidian/10 pb-2"><span class="text-muted">Service</span><span id="${p}-c-service" class="font-bold text-obsidian text-right"></span></div>
+            <div class="flex justify-between gap-3 border-b border-obsidian/10 pb-2"><span class="text-muted">Date &amp; Time</span><span id="${p}-c-dt" class="font-bold text-obsidian text-right"></span></div>
+            <div class="flex justify-between gap-3"><span class="text-muted">Branch</span><span id="${p}-c-branch" class="font-bold text-obsidian text-right"></span></div>
+          </div>
+
+          <div class="mt-5 flex flex-col sm:flex-row gap-2.5 justify-center">
+            <a id="${p}-wa-link" href="#" target="_blank" rel="noopener noreferrer" class="min-h-[50px] px-6 rounded-full bg-emerald-600 text-white font-bold text-sm inline-flex items-center justify-center gap-2 hover:bg-emerald-700 transition-colors">
+              Open WhatsApp Confirmation
+            </a>
+            <button type="button" id="${p}-again" class="min-h-[50px] px-6 rounded-full border border-obsidian/20 text-obsidian font-semibold text-sm hover:bg-sand transition-colors cursor-pointer">
+              Book Another Slot
+            </button>
+          </div>
         </div>
-      </div>
-    `).join("");
+      `;
 
-    document.querySelectorAll(".faq-toggle").forEach(btn => {
-      btn.addEventListener("click", () => {
-        const item = btn.closest(".faq-item");
-        const isOpen = item.classList.contains("open");
-        document.querySelectorAll(".faq-item").forEach(el => el.classList.remove("open"));
-        if (!isOpen) item.classList.add("open");
+      const form = document.getElementById(`${p}-form`);
+      const confirmBox = document.getElementById(`${p}-confirm`);
+      const errorBox = document.getElementById(`${p}-error`);
+      const errorText = document.getElementById(`${p}-error-text`);
+      const branchInput = document.getElementById(`${p}-branch`);
+      const serviceSelect = document.getElementById(`${p}-service`);
+      const dateInput = document.getElementById(`${p}-date`);
+      const timeInput = document.getElementById(`${p}-time`);
+      const nameInput = document.getElementById(`${p}-name`);
+      const phoneInput = document.getElementById(`${p}-phone`);
+
+      const branchBtns = root.querySelectorAll(`.${p}-branch-btn`);
+      const dateBtns = root.querySelectorAll(`.${p}-date-btn`);
+      const slotBtns = root.querySelectorAll(`.${p}-slot-btn`);
+
+      function setBranch(branchName) {
+        branchInput.value = branchName;
+        branchBtns.forEach(b => b.classList.toggle("active", b.dataset.branch === branchName));
+      }
+
+      branchBtns.forEach(btn => btn.addEventListener("click", () => setBranch(btn.dataset.branch)));
+
+      dateBtns.forEach(btn => {
+        btn.addEventListener("click", () => {
+          dateBtns.forEach(b => b.classList.remove("active"));
+          btn.classList.add("active");
+          if (btn.dataset.d === "today") dateInput.value = TODAY_ISO;
+          else if (btn.dataset.d === "tomorrow") dateInput.value = TOMORROW_ISO;
+          else {
+            dateInput.focus();
+            if (dateInput.showPicker) dateInput.showPicker();
+          }
+        });
       });
+
+      dateInput.addEventListener("change", () => {
+        dateBtns.forEach(b => b.classList.remove("active"));
+        if (dateInput.value === TODAY_ISO) dateBtns[0].classList.add("active");
+        else if (dateInput.value === TOMORROW_ISO) dateBtns[1].classList.add("active");
+        else dateBtns[2].classList.add("active");
+      });
+
+      slotBtns.forEach(btn => {
+        btn.addEventListener("click", () => {
+          slotBtns.forEach(b => b.classList.remove("active"));
+          btn.classList.add("active");
+          timeInput.value = btn.dataset.slot;
+        });
+      });
+
+      form.addEventListener("submit", e => {
+        e.preventDefault();
+        errorBox.classList.add("hidden");
+
+        const branch = branchInput.value;
+        const service = serviceSelect.value;
+        const dateVal = dateInput.value;
+        const timeVal = timeInput.value;
+        const name = nameInput.value.trim();
+        const phone = phoneInput.value.trim();
+
+        if (!service) { errorText.textContent = "Please select a service or experience."; errorBox.classList.remove("hidden"); return; }
+        if (!dateVal) { errorText.textContent = "Please select your preferred date."; errorBox.classList.remove("hidden"); return; }
+        if (!timeVal) { errorText.textContent = "Please tap a preferred time slot."; errorBox.classList.remove("hidden"); return; }
+        if (name.length < 2) { errorText.textContent = "Please enter your name."; errorBox.classList.remove("hidden"); nameInput.focus(); return; }
+        if (phone.replace(/\D/g, "").length < 10) { errorText.textContent = "Please enter a valid 10-digit phone number."; errorBox.classList.remove("hidden"); phoneInput.focus(); return; }
+
+        const ref = "KBR-" + Math.floor(100000 + Math.random() * 900000);
+        const niceDate = new Date(dateVal + "T00:00:00").toLocaleDateString("en-IN", {
+          weekday: "short", day: "numeric", month: "short", year: "numeric"
+        });
+
+        document.getElementById(`${p}-ref`).textContent = ref;
+        document.getElementById(`${p}-c-name`).textContent = `${name} (${phone})`;
+        document.getElementById(`${p}-c-service`).textContent = service;
+        document.getElementById(`${p}-c-dt`).textContent = `${niceDate}, ${timeVal}`;
+        document.getElementById(`${p}-c-branch`).textContent = branch;
+
+        const waMsg = encodeURIComponent(
+          `Hello Kabira's Salon Bhopal! I'd like to confirm my appointment:\n\nRef: ${ref}\nName: ${name}\nPhone: ${phone}\nBranch: ${branch}\nService: ${service}\nDate & Time: ${niceDate} at ${timeVal}`
+        );
+        const waUrl = `https://wa.me/${WHATSAPP_NUMBER}?text=${waMsg}`;
+        document.getElementById(`${p}-wa-link`).href = waUrl;
+
+        form.classList.add("hidden");
+        confirmBox.classList.remove("hidden");
+        window.open(waUrl, "_blank", "noopener,noreferrer");
+      });
+
+      document.getElementById(`${p}-again`).addEventListener("click", () => {
+        form.reset();
+        dateInput.value = TODAY_ISO;
+        dateBtns.forEach((b, i) => b.classList.toggle("active", i === 0));
+        timeInput.value = "";
+        slotBtns.forEach(b => b.classList.remove("active"));
+        confirmBox.classList.add("hidden");
+        form.classList.remove("hidden");
+      });
+
+      return {
+        prefill(serviceName = "", branchName = "") {
+          confirmBox.classList.add("hidden");
+          form.classList.remove("hidden");
+          errorBox.classList.add("hidden");
+          if (serviceName) serviceSelect.value = serviceName;
+          if (branchName) setBranch(branchName);
+        }
+      };
+    }
+
+    const modalBooking = createBookingWidget("modal-booking-mount");
+    const pageBooking = createBookingWidget("page-booking-mount");
+
+    /* ===========================================================
+       5. QUICK BOOK MODAL OPEN / CLOSE
+    =========================================================== */
+    const qbModal = document.getElementById("quickbook-modal");
+    const qbClose = document.getElementById("quickbook-close");
+
+    function openQuickBook(serviceName = "", branchName = "") {
+      modalBooking.prefill(serviceName, branchName);
+      qbModal.classList.remove("hidden");
+      document.body.style.overflow = "hidden";
+    }
+
+    function closeQuickBook() {
+      qbModal.classList.add("hidden");
+      document.body.style.overflow = "";
+    }
+
+    qbClose.addEventListener("click", closeQuickBook);
+    qbModal.addEventListener("click", e => {
+      if (e.target === qbModal) closeQuickBook();
     });
 
-    // --- INIT ---
+    document.addEventListener("keydown", e => {
+      if (e.key === "Escape") {
+        if (!qbModal.classList.contains("hidden")) closeQuickBook();
+        if (!lightbox.classList.contains("hidden")) closeLightbox();
+      }
+      if (!lightbox.classList.contains("hidden")) {
+        if (e.key === "ArrowRight") nextSlide();
+        if (e.key === "ArrowLeft") prevSlide();
+      }
+    });
+
+    /* ===========================================================
+       INITIALIZE
+    =========================================================== */
     document.getElementById("year").textContent = new Date().getFullYear();
-    populateDropdown();
-    renderServices("all");
+    renderServices();
     renderGallery("all");
   </script>
 </body>
 </html>
+```
